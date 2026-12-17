@@ -11,7 +11,7 @@ const SearchBar = ({ term, onTermChange, onTermSubmit }) => {
         autoCapitalize="none"
         autoCorrect={false}
         style={styles.inputStyle}
-        placeholder="Search restaurants, cuisine, or a dish"
+        placeholder="Search rolex, matooke, luwombo..."
         placeholderTextColor={colors.muted}
         value={term}
         onChangeText={onTermChange}
@@ -38,19 +38,19 @@ const SearchBar = ({ term, onTermChange, onTermSubmit }) => {
 const styles = StyleSheet.create({
   backgroundStyle: {
     backgroundColor: colors.surface,
-    height: 50,
-    borderRadius: 14,
+    height: 52,
+    borderRadius: 26,
     marginHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
     borderWidth: 1,
     borderColor: colors.line,
-    shadowColor: '#1f1a16',
-    shadowOpacity: 0.06,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
+    shadowColor: '#000',
+    shadowOpacity: 0.08,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 3,
   },
   inputStyle: {
     flex: 1,
@@ -59,9 +59,9 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
   },
   iconStyle: {
-    fontSize: 20,
-    color: colors.muted,
-    marginRight: 8,
+    fontSize: 19,
+    color: colors.accent,
+    marginRight: 9,
   },
   clearButton: {
     padding: 4,

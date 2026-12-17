@@ -1,14 +1,17 @@
 export const colors = {
-  canvas: '#faf7f2',
+  canvas: '#ffffff',
   surface: '#ffffff',
-  ink: '#1f1a16',
-  soft: '#6b6259',
-  muted: '#9a9086',
-  line: '#ebe4da',
-  accent: '#c2410c',
-  accentSoft: '#fdeee5',
-  star: '#e08a1e',
-  success: '#1f8a5b',
+  surfaceMuted: '#f7f7f7',
+  ink: '#191919',
+  soft: '#5f5f5f',
+  muted: '#8f8f8f',
+  line: '#ebebeb',
+  accent: '#eb1700',
+  accentDark: '#c81400',
+  accentSoft: '#fff1ef',
+  star: '#ffb800',
+  success: '#00875a',
+  overlay: 'rgba(0, 0, 0, 0.42)',
 };
 
 export const priceLabels = {
@@ -16,3 +19,5 @@ export const priceLabels = {
   $$: 'Mid range',
   $$$: 'Treat yourself',
 };
+
+export const formatUGX = (amount) => `UGX ${Number(amount).toLocaleString('en-UG')}`;

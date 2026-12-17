@@ -14,23 +14,12 @@ function App() {
       <StatusBar style="dark" />
       <Stack.Navigator
         screenOptions={{
-          headerStyle: { backgroundColor: colors.canvas },
-          headerTintColor: colors.ink,
-          headerTitleStyle: { fontWeight: '700' },
-          headerShadowVisible: false,
+          headerShown: false,
           contentStyle: { backgroundColor: colors.canvas },
         }}
       >
-        <Stack.Screen
-          name="Search"
-          component={SearchScreen}
-          options={{ title: 'Food Finder' }}
-        />
-        <Stack.Screen
-          name="Results"
-          component={ResultsShowScreen}
-          options={{ title: 'Place details' }}
-        />
+        <Stack.Screen name="Search" component={SearchScreen} />
+        <Stack.Screen name="Results" component={ResultsShowScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

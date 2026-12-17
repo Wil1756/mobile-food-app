@@ -1,23 +1,25 @@
-# Food Finder — Mobile Food App
+# Kampala Eats — Ugandan Food App
 
-A React Native (Expo) app for browsing restaurants and viewing place details. It runs on iOS, Android, and the web.
+A React Native (Expo) food discovery app focused on Ugandan local food. Browse kitchens across Kampala, search by dish, and open a kitchen to see its menu, prices in UGX, delivery time, and photos. The layout follows the fast, visual food-discovery patterns of leading delivery apps.
 
-**Live demo:** _deployed on Vercel_
+**Live demo:** [https://quick-delta-usc9644.tmp.now](https://quick-delta-usc9644.tmp.now)
 
 ## Features
 
-- Search restaurants by name, cuisine, or dish.
-- Results grouped by price: budget friendly, mid range, and treat yourself.
-- Place details: rating, review count, price, categories, address, phone, and photos.
-- Loading, empty, and error states.
-- Works without an API key: the app falls back to built-in sample places when the Yelp API is not available.
+- **Ugandan food first** — Rolex, matooke, luwombo, muchomo, pilau, nsenene, kikomando, chapati, groundnut sauce, fresh juice, and grilled tilapia.
+- **Kampala kitchens** — 12 sample kitchens across Wandegeya, Ntinda, Kololo, Kabalagala, Bugolobi, Makerere, Gaba, Nakawa, Nansana, Kireka, and Entebbe.
+- **Category chips** — tap a dish category to filter kitchens.
+- **Trending dishes** — a horizontal row of popular dishes with UGX prices.
+- **Kitchen page** — hero photo, rating, delivery time and fee, address, phone, menu with prices, and photo grid.
+- **Call to order** — opens the phone dialer with the kitchen number.
+- **Demo fallback** — works without a Yelp key. Add `EXPO_PUBLIC_YELP_API_KEY` for live Yelp results around Kampala.
 
 ## Tech stack
 
-- React Native 0.71 + Expo 48
-- React Navigation (native stack)
-- Axios for the Yelp Fusion API
-- Expo web export (`expo export:web`) for the browser build
+- Expo 48 + React Native 0.71 + React Navigation
+- React Native Web for the browser build
+- Yelp Fusion API (optional) with local demo data fallback
+- Deployed on Vercel
 
 ## Run locally
 
@@ -26,35 +28,48 @@ npm install
 npm start
 ```
 
-Then press `i` for iOS, `a` for Android, or `w` for web. You can also run `npm run web` directly.
-
-## Environment variables
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `EXPO_PUBLIC_YELP_API_KEY` | No | Enables live Yelp results. Without it, the app uses sample data. |
+Press `w` for web, `a` for Android, or `i` for iOS.
 
 ## Build for web
 
 ```bash
-npm run build:web
+npx expo export:web
+npx serve web-build
 ```
 
-The static site is written to `web-build/`. `vercel.json` sets the build command and output directory for Vercel.
+The web build goes to `web-build/`.
+
+## Environment variables
+
+```env
+EXPO_PUBLIC_YELP_API_KEY=your_yelp_key_here
+```
+
+Without a key, the app uses the built-in Ugandan demo kitchens.
 
 ## Project structure
 
 ```
-App.js                       # Navigation stack
+App.js
+assets/food/                 # Ugandan dish photos
 src/
-├── api/yelp.js              # Yelp client (key from env)
-├── components/              # SearchBar, ResultsList, ResultDetail
-├── data/restaurants.js      # Sample places used as a fallback
-├── hooks/useResults.js      # Search state, loading, and fallback logic
-├── screens/                 # SearchScreen, ResultsShowScreen
-└── theme.js                 # Colors and labels
+├── api/yelp.js              # Yelp client (optional)
+├── components/
+│   ├── ResultDetail.js      # Full-width kitchen card
+│   ├── ResultsList.js       # Kitchen list section
+│   └── SearchBar.js
+├── data/restaurants.js      # Ugandan demo kitchens, menus, categories
+├── hooks/useResults.js      # Search + demo fallback
+├── screens/
+│   ├── SearchScreen.js      # Home, hero, categories, trending dishes
+│   └── ResultsShowScreen.js # Kitchen detail and menu
+└── theme.js                 # Colors and UGX formatter
 ```
 
 ## Deploy
 
-Import the repo in Vercel. `vercel.json` runs `npx expo export:web` and publishes `web-build`. Add `EXPO_PUBLIC_YELP_API_KEY` in the project settings to use live Yelp data.
+Import the repo on Vercel. `vercel.json` sets the build command to `npx expo export:web` and the output directory to `web-build`.
+
+## License
+
+MIT

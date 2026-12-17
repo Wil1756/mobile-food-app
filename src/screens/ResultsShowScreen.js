@@ -11,11 +11,15 @@ import {
   SafeAreaView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 import yelp, { hasYelpKey } from '../api/yelp';
 import { findDemoBusiness } from '../data/restaurants';
-import { colors } from '../theme';
+import { colors, formatUGX } from '../theme';
+
+const resolveImage = (photo) => (typeof photo === 'string' ? { uri: photo } : photo);
 
 const ResultsShowScreen = ({ route }) => {
+  const navigation = useNavigation();
   const { id, business } = route.params || {};
   const [result, setResult] = useState(business || null);
   const [isLoading, setIsLoading] = useState(!business);
@@ -42,7 +46,7 @@ const ResultsShowScreen = ({ route }) => {
     if (demo) {
       setResult(demo);
     } else {
-      setError('We could not load this place.');
+      setError('We could not load this kitchen.');
     }
     setIsLoading(false);
   }, [business, id]);
@@ -63,23 +67,48 @@ const ResultsShowScreen = ({ route }) => {
     return (
       <SafeAreaView style={styles.centerBox}>
         <Ionicons name="alert-circle-outline" style={styles.errorIcon} />
-        <Text style={styles.errorText}>{error || 'Place not found.'}</Text>
+        <Text style={styles.errorText}>{error || 'Kitchen not found.'}</Text>
+        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
+          <Text style={styles.backButtonText}>Back to kitchens</Text>
+        </Pressable>
       </SafeAreaView>
     );
   }
 
   const address = result.location?.display_address?.join(', ');
-  const categories = result.categories?.map((category) => category.title).join(' · ');
+  const categories = (result.categories || []).map((category) => category.title).join(' · ');
   const photos = result.photos || [];
+  const menu = result.menu || [];
+  const heroSource = result.image ? result.image : { uri: result.image_url };
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <Image
-          source={{ uri: result.image_url }}
-          style={styles.heroImage}
-          accessibilityLabel={`${result.name} photo`}
-        />
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <View>
+          <Image
+            source={heroSource}
+            style={styles.heroImage}
+            accessibilityLabel={`${result.name} photo`}
+          />
+          <Pressable
+            style={styles.floatingBack}
+            onPress={() => navigation.goBack()}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
+          >
+            <Ionicons name="arrow-back" style={styles.floatingBackIcon} />
+          </Pressable>
+          {result.deliveryTime ? (
+            <View style={styles.heroBadge}>
+              <Ionicons name="time-outline" style={styles.heroBadgeIcon} />
+              <Text style={styles.heroBadgeText}>{result.deliveryTime}</Text>
+            </View>
+          ) : null}
+        </View>
 
         <View style={styles.body}>
           <Text style={styles.name}>{result.name}</Text>
@@ -93,39 +122,90 @@ const ResultsShowScreen = ({ route }) => {
 
           {categories ? <Text style={styles.categories}>{categories}</Text> : null}
 
-          {address ? (
-            <View style={styles.infoRow}>
-              <Ionicons name="location-outline" style={styles.infoIcon} />
-              <Text style={styles.infoText}>{address}</Text>
+          {result.tags && result.tags.length > 0 ? (
+            <View style={styles.tagsRow}>
+              {result.tags.map((tag) => (
+                <View key={tag} style={styles.tag}>
+                  <Text style={styles.tagText}>{tag}</Text>
+                </View>
+              ))}
             </View>
           ) : null}
 
+          <View style={styles.infoCard}>
+            {address ? (
+              <View style={styles.infoRow}>
+                <Ionicons name="location-outline" style={styles.infoIcon} />
+                <Text style={styles.infoText}>{address}</Text>
+              </View>
+            ) : null}
+
+            {result.display_phone ? (
+              <View style={styles.infoRow}>
+                <Ionicons name="call-outline" style={styles.infoIcon} />
+                <Text style={styles.infoText}>{result.display_phone}</Text>
+              </View>
+            ) : null}
+
+            {result.deliveryFee ? (
+              <View style={styles.infoRow}>
+                <Ionicons name="bicycle-outline" style={styles.infoIcon} />
+                <Text style={styles.infoText}>
+                  Delivery {formatUGX(result.deliveryFee)} · {result.deliveryTime || '25–35 min'}
+                </Text>
+              </View>
+            ) : null}
+          </View>
+
           {result.display_phone ? (
-            <View style={styles.infoRow}>
-              <Ionicons name="call-outline" style={styles.infoIcon} />
-              <Text style={styles.infoText}>{result.display_phone}</Text>
-            </View>
+            <Pressable
+              style={styles.orderButton}
+              onPress={() => Linking.openURL(`tel:${result.display_phone.replace(/\s/g, '')}`)}
+              accessibilityRole="link"
+            >
+              <Text style={styles.orderButtonText}>Call to order</Text>
+              <Ionicons name="call" style={styles.orderButtonIcon} />
+            </Pressable>
           ) : null}
 
           {result.url ? (
             <Pressable
-              style={styles.yelpButton}
+              style={styles.secondaryButton}
               onPress={() => Linking.openURL(result.url)}
               accessibilityRole="link"
             >
-              <Text style={styles.yelpButtonText}>View on Yelp</Text>
-              <Ionicons name="arrow-forward" style={styles.yelpButtonIcon} />
+              <Text style={styles.secondaryButtonText}>View on Yelp</Text>
+              <Ionicons name="arrow-forward" style={styles.secondaryButtonIcon} />
             </Pressable>
           ) : null}
+
+          {menu.length > 0 && (
+            <>
+              <Text style={styles.sectionTitle}>Menu</Text>
+              <View style={styles.menuList}>
+                {menu.map((dish) => (
+                  <View key={dish.name} style={styles.menuItem}>
+                    <View style={styles.menuItemText}>
+                      <Text style={styles.menuItemName}>{dish.name}</Text>
+                      {dish.description ? (
+                        <Text style={styles.menuItemDescription}>{dish.description}</Text>
+                      ) : null}
+                    </View>
+                    <Text style={styles.menuItemPrice}>{formatUGX(dish.price)}</Text>
+                  </View>
+                ))}
+              </View>
+            </>
+          )}
 
           {photos.length > 0 && (
             <>
               <Text style={styles.sectionTitle}>Photos</Text>
               <View style={styles.photoGrid}>
-                {photos.map((photo) => (
+                {photos.map((photo, index) => (
                   <Image
-                    key={photo}
-                    source={{ uri: photo }}
+                    key={index}
+                    source={resolveImage(photo)}
                     style={styles.photo}
                     accessibilityLabel={`${result.name} photo`}
                   />
@@ -148,7 +228,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    paddingBottom: 32,
+    paddingBottom: 40,
   },
   centerBox: {
     flex: 1,
@@ -166,20 +246,73 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.soft,
     textAlign: 'center',
+    marginBottom: 16,
+  },
+  backButton: {
+    backgroundColor: colors.ink,
+    borderRadius: 999,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+  },
+  backButtonText: {
+    color: '#fff',
+    fontSize: 13,
+    fontWeight: '700',
   },
   heroImage: {
     width: '100%',
-    height: 230,
-    backgroundColor: colors.line,
+    height: 250,
+    backgroundColor: colors.surfaceMuted,
+  },
+  floatingBack: {
+    position: 'absolute',
+    top: 16,
+    left: 16,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 3,
+  },
+  floatingBackIcon: {
+    fontSize: 19,
+    color: colors.ink,
+  },
+  heroBadge: {
+    position: 'absolute',
+    right: 16,
+    bottom: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: 999,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+  },
+  heroBadgeIcon: {
+    fontSize: 13,
+    color: colors.ink,
+    marginRight: 4,
+  },
+  heroBadgeText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.ink,
   },
   body: {
     padding: 20,
   },
   name: {
-    fontSize: 26,
+    fontSize: 27,
     fontWeight: '800',
     color: colors.ink,
-    letterSpacing: -0.5,
+    letterSpacing: -0.6,
     marginBottom: 8,
   },
   ratingRow: {
@@ -211,12 +344,35 @@ const styles = StyleSheet.create({
   categories: {
     fontSize: 13,
     color: colors.soft,
+    marginBottom: 10,
+  },
+  tagsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginBottom: 14,
+  },
+  tag: {
+    backgroundColor: colors.accentSoft,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  tagText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: colors.accentDark,
+  },
+  infoCard: {
+    backgroundColor: colors.surfaceMuted,
+    borderRadius: 14,
+    padding: 12,
+    gap: 8,
     marginBottom: 14,
   },
   infoRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginBottom: 8,
   },
   infoIcon: {
     fontSize: 16,
@@ -230,31 +386,86 @@ const styles = StyleSheet.create({
     color: colors.ink,
     lineHeight: 20,
   },
-  yelpButton: {
+  orderButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.accent,
-    borderRadius: 12,
-    paddingVertical: 12,
-    marginTop: 10,
+    borderRadius: 999,
+    paddingVertical: 14,
+    marginBottom: 8,
   },
-  yelpButtonText: {
+  orderButtonText: {
     color: '#fff',
     fontSize: 15,
+    fontWeight: '800',
+  },
+  orderButtonIcon: {
+    color: '#fff',
+    fontSize: 15,
+    marginLeft: 7,
+  },
+  secondaryButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.line,
+    borderRadius: 999,
+    paddingVertical: 12,
+  },
+  secondaryButtonText: {
+    color: colors.ink,
+    fontSize: 14,
     fontWeight: '700',
   },
-  yelpButtonIcon: {
-    color: '#fff',
-    fontSize: 16,
+  secondaryButtonIcon: {
+    color: colors.ink,
+    fontSize: 15,
     marginLeft: 6,
   },
   sectionTitle: {
-    fontSize: 17,
+    fontSize: 20,
+    fontWeight: '800',
+    color: colors.ink,
+    letterSpacing: -0.4,
+    marginTop: 26,
+    marginBottom: 12,
+  },
+  menuList: {
+    gap: 8,
+  },
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.line,
+    borderRadius: 14,
+    padding: 13,
+  },
+  menuItemText: {
+    flex: 1,
+    paddingRight: 12,
+  },
+  menuItemName: {
+    fontSize: 14,
     fontWeight: '700',
     color: colors.ink,
-    marginTop: 24,
-    marginBottom: 10,
+    marginBottom: 3,
+  },
+  menuItemDescription: {
+    fontSize: 12,
+    color: colors.soft,
+    lineHeight: 17,
+  },
+  menuItemPrice: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: colors.accent,
+    whiteSpace: 'nowrap',
   },
   photoGrid: {
     flexDirection: 'row',
@@ -263,9 +474,9 @@ const styles = StyleSheet.create({
   },
   photo: {
     width: '48%',
-    aspectRatio: 1.4,
-    borderRadius: 12,
-    backgroundColor: colors.line,
+    aspectRatio: 1.35,
+    borderRadius: 14,
+    backgroundColor: colors.surfaceMuted,
   },
 });
 

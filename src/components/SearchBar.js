@@ -1,6 +1,7 @@
-import React from "react";
-import { View, TextInput, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import React from 'react';
+import { View, TextInput, StyleSheet, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { colors } from '../theme';
 
 const SearchBar = ({ term, onTermChange, onTermSubmit }) => {
   return (
@@ -10,33 +11,64 @@ const SearchBar = ({ term, onTermChange, onTermSubmit }) => {
         autoCapitalize="none"
         autoCorrect={false}
         style={styles.inputStyle}
-        placeholder="search"
+        placeholder="Search restaurants, cuisine, or a dish"
+        placeholderTextColor={colors.muted}
         value={term}
         onChangeText={onTermChange}
-        onEndEditing={onTermSubmit}
+        onSubmitEditing={onTermSubmit}
+        returnKeyType="search"
+        clearButtonMode="while-editing"
       />
+      {term.length > 0 && (
+        <Pressable
+          onPress={() => {
+            onTermChange('');
+            onTermSubmit('');
+          }}
+          style={styles.clearButton}
+          accessibilityLabel="Clear search"
+        >
+          <Ionicons name="close-circle" style={styles.clearIcon} />
+        </Pressable>
+      )}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   backgroundStyle: {
-    marginTop: 10,
-    backgroundColor: "gray",
-    height: 45,
-    borderRadius: 5,
-    marginHorizontal: 25,
-    flexDirection: "row",
-    marginBottom: 10,
+    backgroundColor: colors.surface,
+    height: 50,
+    borderRadius: 14,
+    marginHorizontal: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: colors.line,
+    shadowColor: '#1f1a16',
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
   },
   inputStyle: {
-    fontSize: 18,
     flex: 1,
+    fontSize: 15,
+    color: colors.ink,
+    paddingVertical: 0,
   },
   iconStyle: {
-    fontSize: 35,
-    alignSelf: "center",
-    marginHorizontal: 15,
+    fontSize: 20,
+    color: colors.muted,
+    marginRight: 8,
+  },
+  clearButton: {
+    padding: 4,
+  },
+  clearIcon: {
+    fontSize: 18,
+    color: colors.muted,
   },
 });
 

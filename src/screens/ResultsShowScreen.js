@@ -14,6 +14,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import yelp, { hasYelpKey } from '../api/yelp';
 import { findDemoBusiness } from '../data/restaurants';
+import { describeKitchen } from '../ai/recommender';
+import Reveal from '../components/Reveal';
+import PressableScale from '../components/PressableScale';
 import { colors, formatUGX } from '../theme';
 
 const resolveImage = (photo) => (typeof photo === 'string' ? { uri: photo } : photo);
@@ -88,20 +91,21 @@ const ResultsShowScreen = ({ route }) => {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
+        <Reveal>
         <View>
           <Image
             source={heroSource}
             style={styles.heroImage}
             accessibilityLabel={`${result.name} photo`}
           />
-          <Pressable
+          <PressableScale
             style={styles.floatingBack}
             onPress={() => navigation.goBack()}
             accessibilityRole="button"
             accessibilityLabel="Go back"
           >
             <Ionicons name="arrow-back" style={styles.floatingBackIcon} />
-          </Pressable>
+          </PressableScale>
           {result.deliveryTime ? (
             <View style={styles.heroBadge}>
               <Ionicons name="time-outline" style={styles.heroBadgeIcon} />
@@ -109,7 +113,9 @@ const ResultsShowScreen = ({ route }) => {
             </View>
           ) : null}
         </View>
+        </Reveal>
 
+        <Reveal delay={90}>
         <View style={styles.body}>
           <Text style={styles.name}>{result.name}</Text>
 
@@ -121,6 +127,29 @@ const ResultsShowScreen = ({ route }) => {
           </View>
 
           {categories ? <Text style={styles.categories}>{categories}</Text> : null}
+
+          {result.subregion || result.district ? (
+            <View style={styles.areaRow}>
+              <Ionicons name="map-outline" style={styles.areaIcon} />
+              <Text style={styles.areaText}>
+                {[result.subregion, result.district, 'Uganda'].filter(Boolean).join(' · ')}
+              </Text>
+              <View style={styles.topRatedBadge}>
+                <Ionicons name="ribbon" style={styles.topRatedIcon} />
+                <Text style={styles.topRatedText}>Top rated</Text>
+              </View>
+            </View>
+          ) : null}
+
+          {result.menu && result.menu.length > 0 ? (
+            <View style={styles.aiBox}>
+              <View style={styles.aiBoxHeader}>
+                <Ionicons name="sparkles" style={styles.aiBoxIcon} />
+                <Text style={styles.aiBoxTitle}>AI kitchen profile</Text>
+              </View>
+              <Text style={styles.aiBoxText}>{describeKitchen(result)}</Text>
+            </View>
+          ) : null}
 
           {result.tags && result.tags.length > 0 ? (
             <View style={styles.tagsRow}>
@@ -158,14 +187,14 @@ const ResultsShowScreen = ({ route }) => {
           </View>
 
           {result.display_phone ? (
-            <Pressable
+            <PressableScale
               style={styles.orderButton}
               onPress={() => Linking.openURL(`tel:${result.display_phone.replace(/\s/g, '')}`)}
               accessibilityRole="link"
             >
               <Text style={styles.orderButtonText}>Call to order</Text>
               <Ionicons name="call" style={styles.orderButtonIcon} />
-            </Pressable>
+            </PressableScale>
           ) : null}
 
           {result.url ? (
@@ -183,8 +212,9 @@ const ResultsShowScreen = ({ route }) => {
             <>
               <Text style={styles.sectionTitle}>Menu</Text>
               <View style={styles.menuList}>
-                {menu.map((dish) => (
-                  <View key={dish.name} style={styles.menuItem}>
+                {menu.map((dish, index) => (
+                  <Reveal key={dish.name} delay={Math.min(index, 5) * 30}>
+                  <View style={styles.menuItem}>
                     <View style={styles.menuItemText}>
                       <Text style={styles.menuItemName}>{dish.name}</Text>
                       {dish.description ? (
@@ -193,6 +223,7 @@ const ResultsShowScreen = ({ route }) => {
                     </View>
                     <Text style={styles.menuItemPrice}>{formatUGX(dish.price)}</Text>
                   </View>
+                  </Reveal>
                 ))}
               </View>
             </>
@@ -214,6 +245,7 @@ const ResultsShowScreen = ({ route }) => {
             </>
           )}
         </View>
+        </Reveal>
       </ScrollView>
     </SafeAreaView>
   );
@@ -345,6 +377,71 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.soft,
     marginBottom: 10,
+  },
+  areaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginBottom: 10,
+  },
+  areaIcon: {
+    fontSize: 13,
+    color: colors.accent,
+  },
+  areaText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.soft,
+    marginRight: 4,
+  },
+  topRatedBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: colors.accentSoft,
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  topRatedIcon: {
+    fontSize: 10,
+    color: colors.accent,
+  },
+  topRatedText: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: colors.accentDark,
+  },
+  aiBox: {
+    backgroundColor: '#fff8f6',
+    borderWidth: 1,
+    borderColor: '#ffdcd5',
+    borderRadius: 14,
+    padding: 12,
+    marginBottom: 12,
+  },
+  aiBoxHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    marginBottom: 4,
+  },
+  aiBoxIcon: {
+    fontSize: 12,
+    color: colors.accent,
+  },
+  aiBoxTitle: {
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 0.4,
+    textTransform: 'uppercase',
+    color: colors.accentDark,
+  },
+  aiBoxText: {
+    fontSize: 12,
+    color: colors.ink,
+    lineHeight: 18,
   },
   tagsRow: {
     flexDirection: 'row',

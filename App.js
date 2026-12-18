@@ -1,17 +1,21 @@
-import React from "react";
-import { NavigationContainer } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import SearchScreen from "./src/screens/SearchScreen";
-import ResultsShowScreen from "./src/screens/ResultsShowScreen";
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { StatusBar } from 'expo-status-bar';
+import SearchScreen from './src/screens/SearchScreen';
+import ResultsShowScreen from './src/screens/ResultsShowScreen';
+import { colors } from './src/theme';
 
 const Stack = createNativeStackNavigator();
 
 function App() {
   return (
     <NavigationContainer>
+      <StatusBar style="dark" />
       <Stack.Navigator
         screenOptions={{
-          headerTitle: "Business Search",
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.canvas },
         }}
       >
         <Stack.Screen name="Search" component={SearchScreen} />

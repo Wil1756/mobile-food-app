@@ -1,51 +1,56 @@
-import React from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  TouchableOpacity,
-} from "react-native";
-import ResultDetail from "./ResultDetail";
-import { useNavigation } from "@react-navigation/native";
+import React from 'react';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import ResultDetail from './ResultDetail';
+import { useNavigation } from '@react-navigation/native';
+import { colors } from '../theme';
 
-const ResultsList = ({ title, results }) => {
+const ResultsList = ({ title, subtitle, results }) => {
   const navigation = useNavigation();
-  if (!results) {
+
+  if (!results || results.length === 0) {
     return null;
   }
 
   return (
     <View style={styles.viewStyle}>
-      <Text style={styles.titleStyle}>{title}</Text>
-      <FlatList
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        data={results}
-        keyExtractor={(result) => result.id}
-        renderItem={({ item }) => {
-          return (
-            <TouchableOpacity
-              onPress={() => navigation.navigate("Results", { id: item.id })}
-            >
-              <ResultDetail result={item} />
-            </TouchableOpacity>
-          );
-        }}
-      />
+      <View style={styles.headerRow}>
+        <Text style={styles.titleStyle}>{title}</Text>
+        {subtitle ? <Text style={styles.countStyle}>{subtitle}</Text> : null}
+      </View>
+      {results.map((item) => (
+        <Pressable
+          key={item.id}
+          onPress={() => navigation.navigate('Results', { id: item.id, business: item })}
+          accessibilityRole="button"
+          accessibilityLabel={`Open ${item.name}`}
+        >
+          <ResultDetail result={item} />
+        </Pressable>
+      ))}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  viewStyle: {
+    marginBottom: 8,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    marginHorizontal: 20,
+    marginBottom: 12,
+  },
   titleStyle: {
     fontSize: 20,
-    fontWeight: "bold",
-    marginLeft: 20,
-    marginBottom: 5,
+    fontWeight: '800',
+    color: colors.ink,
+    letterSpacing: -0.4,
   },
-  viewStyle: {
-    marginBottom: 10,
+  countStyle: {
+    fontSize: 12,
+    color: colors.muted,
   },
 });
 

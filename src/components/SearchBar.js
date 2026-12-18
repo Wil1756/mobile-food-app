@@ -11,7 +11,7 @@ const SearchBar = ({ term, onTermChange, onTermSubmit }) => {
         autoCapitalize="none"
         autoCorrect={false}
         style={styles.inputStyle}
-        placeholder="Search rolex, matooke, luwombo..."
+        placeholder="Search dish, kitchen, or district..."
         placeholderTextColor={colors.muted}
         value={term}
         onChangeText={onTermChange}

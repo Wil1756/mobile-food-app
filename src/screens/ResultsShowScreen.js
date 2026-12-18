@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import yelp, { hasYelpKey } from '../api/yelp';
 import { findDemoBusiness } from '../data/restaurants';
+import { describeKitchen } from '../ai/recommender';
 import { colors, formatUGX } from '../theme';
 
 const resolveImage = (photo) => (typeof photo === 'string' ? { uri: photo } : photo);
@@ -121,6 +122,29 @@ const ResultsShowScreen = ({ route }) => {
           </View>
 
           {categories ? <Text style={styles.categories}>{categories}</Text> : null}
+
+          {result.subregion || result.district ? (
+            <View style={styles.areaRow}>
+              <Ionicons name="map-outline" style={styles.areaIcon} />
+              <Text style={styles.areaText}>
+                {[result.subregion, result.district, 'Uganda'].filter(Boolean).join(' · ')}
+              </Text>
+              <View style={styles.topRatedBadge}>
+                <Ionicons name="ribbon" style={styles.topRatedIcon} />
+                <Text style={styles.topRatedText}>Top rated</Text>
+              </View>
+            </View>
+          ) : null}
+
+          {result.menu && result.menu.length > 0 ? (
+            <View style={styles.aiBox}>
+              <View style={styles.aiBoxHeader}>
+                <Ionicons name="sparkles" style={styles.aiBoxIcon} />
+                <Text style={styles.aiBoxTitle}>AI kitchen profile</Text>
+              </View>
+              <Text style={styles.aiBoxText}>{describeKitchen(result)}</Text>
+            </View>
+          ) : null}
 
           {result.tags && result.tags.length > 0 ? (
             <View style={styles.tagsRow}>
@@ -345,6 +369,71 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.soft,
     marginBottom: 10,
+  },
+  areaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginBottom: 10,
+  },
+  areaIcon: {
+    fontSize: 13,
+    color: colors.accent,
+  },
+  areaText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.soft,
+    marginRight: 4,
+  },
+  topRatedBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: colors.accentSoft,
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  topRatedIcon: {
+    fontSize: 10,
+    color: colors.accent,
+  },
+  topRatedText: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: colors.accentDark,
+  },
+  aiBox: {
+    backgroundColor: '#fff8f6',
+    borderWidth: 1,
+    borderColor: '#ffdcd5',
+    borderRadius: 14,
+    padding: 12,
+    marginBottom: 12,
+  },
+  aiBoxHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    marginBottom: 4,
+  },
+  aiBoxIcon: {
+    fontSize: 12,
+    color: colors.accent,
+  },
+  aiBoxTitle: {
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 0.4,
+    textTransform: 'uppercase',
+    color: colors.accentDark,
+  },
+  aiBoxText: {
+    fontSize: 12,
+    color: colors.ink,
+    lineHeight: 18,
   },
   tagsRow: {
     flexDirection: 'row',

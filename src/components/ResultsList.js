@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import ResultDetail from './ResultDetail';
+import Reveal from './Reveal';
 import { useNavigation } from '@react-navigation/native';
 import { colors } from '../theme';
 
@@ -17,15 +18,16 @@ const ResultsList = ({ title, subtitle, results }) => {
         <Text style={styles.titleStyle}>{title}</Text>
         {subtitle ? <Text style={styles.countStyle}>{subtitle}</Text> : null}
       </View>
-      {results.map((item) => (
-        <Pressable
-          key={item.id}
-          onPress={() => navigation.navigate('Results', { id: item.id, business: item })}
-          accessibilityRole="button"
-          accessibilityLabel={`Open ${item.name}`}
-        >
-          <ResultDetail result={item} />
-        </Pressable>
+      {results.map((item, index) => (
+        <Reveal key={item.id} delay={Math.min(index, 5) * 35}>
+          <Pressable
+            onPress={() => navigation.navigate('Results', { id: item.id, business: item })}
+            accessibilityRole="button"
+            accessibilityLabel={`Open ${item.name}`}
+          >
+            <ResultDetail result={item} />
+          </Pressable>
+        </Reveal>
       ))}
     </View>
   );

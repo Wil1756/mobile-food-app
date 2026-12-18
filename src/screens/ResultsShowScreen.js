@@ -15,6 +15,8 @@ import { useNavigation } from '@react-navigation/native';
 import yelp, { hasYelpKey } from '../api/yelp';
 import { findDemoBusiness } from '../data/restaurants';
 import { describeKitchen } from '../ai/recommender';
+import Reveal from '../components/Reveal';
+import PressableScale from '../components/PressableScale';
 import { colors, formatUGX } from '../theme';
 
 const resolveImage = (photo) => (typeof photo === 'string' ? { uri: photo } : photo);
@@ -89,20 +91,21 @@ const ResultsShowScreen = ({ route }) => {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
+        <Reveal>
         <View>
           <Image
             source={heroSource}
             style={styles.heroImage}
             accessibilityLabel={`${result.name} photo`}
           />
-          <Pressable
+          <PressableScale
             style={styles.floatingBack}
             onPress={() => navigation.goBack()}
             accessibilityRole="button"
             accessibilityLabel="Go back"
           >
             <Ionicons name="arrow-back" style={styles.floatingBackIcon} />
-          </Pressable>
+          </PressableScale>
           {result.deliveryTime ? (
             <View style={styles.heroBadge}>
               <Ionicons name="time-outline" style={styles.heroBadgeIcon} />
@@ -110,7 +113,9 @@ const ResultsShowScreen = ({ route }) => {
             </View>
           ) : null}
         </View>
+        </Reveal>
 
+        <Reveal delay={90}>
         <View style={styles.body}>
           <Text style={styles.name}>{result.name}</Text>
 
@@ -182,14 +187,14 @@ const ResultsShowScreen = ({ route }) => {
           </View>
 
           {result.display_phone ? (
-            <Pressable
+            <PressableScale
               style={styles.orderButton}
               onPress={() => Linking.openURL(`tel:${result.display_phone.replace(/\s/g, '')}`)}
               accessibilityRole="link"
             >
               <Text style={styles.orderButtonText}>Call to order</Text>
               <Ionicons name="call" style={styles.orderButtonIcon} />
-            </Pressable>
+            </PressableScale>
           ) : null}
 
           {result.url ? (
@@ -207,8 +212,9 @@ const ResultsShowScreen = ({ route }) => {
             <>
               <Text style={styles.sectionTitle}>Menu</Text>
               <View style={styles.menuList}>
-                {menu.map((dish) => (
-                  <View key={dish.name} style={styles.menuItem}>
+                {menu.map((dish, index) => (
+                  <Reveal key={dish.name} delay={Math.min(index, 5) * 30}>
+                  <View style={styles.menuItem}>
                     <View style={styles.menuItemText}>
                       <Text style={styles.menuItemName}>{dish.name}</Text>
                       {dish.description ? (
@@ -217,6 +223,7 @@ const ResultsShowScreen = ({ route }) => {
                     </View>
                     <Text style={styles.menuItemPrice}>{formatUGX(dish.price)}</Text>
                   </View>
+                  </Reveal>
                 ))}
               </View>
             </>
@@ -238,6 +245,7 @@ const ResultsShowScreen = ({ route }) => {
             </>
           )}
         </View>
+        </Reveal>
       </ScrollView>
     </SafeAreaView>
   );

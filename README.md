@@ -1,10 +1,12 @@
-# Ugandan Eats — Mobile Food App
+# Njala — Ugandan Food Discovery
 
-A React Native (Expo) food discovery app for Ugandan food across the country. It features curated top-rated kitchens (4.6+ rating) in 18 districts across Central, Eastern, Northern, and Western Uganda, with UGX menus and an AI craving finder.
+Njala means "I eat" in Luganda. This is a React Native (Expo) food discovery app for Ugandan food across the country. It features curated top-rated kitchens (4.6+ rating) in 24 kitchens across 19 districts in Central, Eastern, Northern, and Western Uganda, with UGX menus and an AI craving finder.
 
 ## What it does
 
 - **District-to-district discovery** — pick a region (Central, Eastern, Northern, Western) and then a district. The list updates to show only top-rated kitchens in that area.
+- **Explore all districts** — the hero button opens a sheet with every district grouped by region, with a kitchen count for each. Tap a district to see its kitchens.
+- **Quick motion** — the hero crossfades through food and serving photos with a slow zoom. Content reveals fade in fast (about 0.3s) and honor the device reduce-motion setting.
 - **Curated top kitchens** — 24 kitchens, all rated 4.6 or higher, each known for a regional signature: rolex in Jinja, malewa in Mbale, kalo and malakwang in Gulu, eshabwe in Mbarara, muchomo in Kampala, and more.
 - **AI craving finder** — type what you feel like eating, for example "spicy dinner under 15k in Gulu" or "cheap vegetarian lunch", and get matched dishes with the reason for each pick.
 - **AI picks for you** — top dishes in the selected region or district.
@@ -57,7 +59,7 @@ App.js
 src/
 ├── ai/recommender.js     # Craving parser and dish recommender
 ├── api/yelp.js
-├── components/           # SearchBar, ResultsList, ResultDetail
+├── components/           # HeroReel, Reveal, PressableScale, SearchBar, ResultsList, ResultDetail
 ├── data/restaurants.js   # Regions, districts, 24 kitchens, menus
 ├── hooks/useResults.js
 ├── screens/              # SearchScreen, ResultsShowScreen

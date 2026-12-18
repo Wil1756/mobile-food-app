@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -6,10 +6,10 @@ import {
   ScrollView,
   ActivityIndicator,
   SafeAreaView,
-  ImageBackground,
   Image,
   Pressable,
   TextInput,
+  Modal,
   Platform,
   useWindowDimensions,
 } from 'react-native';
@@ -17,6 +17,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import ResultsList from '../components/ResultsList';
 import SearchBar from '../components/SearchBar';
+import Reveal from '../components/Reveal';
+import HeroReel from '../components/HeroReel';
+import PressableScale from '../components/PressableScale';
 import useResults from '../hooks/useResults';
 import {
   CATEGORIES,
@@ -30,6 +33,9 @@ import { getAiPicks, getCravingExamples, recommendDishes } from '../ai/recommend
 import { colors, formatUGX } from '../theme';
 
 const HERO_IMAGE = require('../../assets/food/hero.jpg');
+const SERVING_ROLEX = require('../../assets/food/serving-rolex.jpg');
+const SERVING_PLATTER = require('../../assets/food/serving-platter.jpg');
+const HERO_IMAGES = [HERO_IMAGE, SERVING_ROLEX, SERVING_PLATTER];
 
 const SearchScreen = () => {
   const navigation = useNavigation();
@@ -42,9 +48,14 @@ const SearchScreen = () => {
   const [craving, setCraving] = useState('');
   const [cravingQuery, setCravingQuery] = useState('');
   const [aiResults, setAiResults] = useState([]);
+  const [showDistricts, setShowDistricts] = useState(false);
+  const scrollRef = useRef(null);
   const { searchApi, results, isLoading, isDemo } = useResults();
 
-  const districts = useMemo(() => getDistricts(region), [region]);
+  const districts = useMemo(
+    () => getDistricts(region).filter((name) => DEMO_BUSINESSES.some((item) => item.district === name)),
+    [region]
+  );
   const regionName = getRegionName(region);
 
   const matchesCategory = (business) => {
@@ -93,17 +104,46 @@ const SearchScreen = () => {
     }
   };
 
-  const handleRegion = (nextRegion) => {
-    setRegion(nextRegion);
-    setDistrict('all');
+  const resetToList = () => {
+    setCategory('All');
+    setTerm('');
+    searchApi('');
     setCravingQuery('');
     setAiResults([]);
   };
 
+  const handleRegion = (nextRegion) => {
+    setRegion(nextRegion);
+    setDistrict('all');
+    resetToList();
+  };
+
   const handleDistrict = (nextDistrict) => {
     setDistrict(nextDistrict);
-    setCravingQuery('');
-    setAiResults([]);
+    resetToList();
+    setShowDistricts(false);
+  };
+
+  const openDistrictSheet = () => {
+    setShowDistricts(true);
+  };
+
+  const selectDistrictFromSheet = (name) => {
+    const place = DEMO_BUSINESSES.find((item) => item.district === name);
+    setRegion(place ? place.region : 'all');
+    setDistrict(name);
+    resetToList();
+    setShowDistricts(false);
+    requestAnimationFrame(() => {
+      scrollRef.current?.scrollTo({ y: 760, animated: true });
+    });
+  };
+
+  const showAllDistrictsFromSheet = () => {
+    setRegion('all');
+    setDistrict('all');
+    resetToList();
+    setShowDistricts(false);
   };
 
   const runCraving = (text) => {
@@ -125,48 +165,54 @@ const SearchScreen = () => {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.webFrame}>
         <ScrollView
+          ref={scrollRef}
           style={styles.viewStyle}
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
+          <Reveal>
           <View style={styles.topBar}>
             <View style={{ flex: 1 }}>
+              <Text style={styles.brand}>Njala</Text>
               <View style={styles.locationRow}>
                 <Ionicons name="location" style={styles.locationIcon} />
-                <Text style={styles.locationLabel}>Eating in</Text>
+                <Text style={styles.locationLabel} numberOfLines={1}>
+                  Eating in {district !== 'all' ? `${district}, ${regionName}` : regionName}
+                </Text>
               </View>
-              <Text style={styles.locationValue} numberOfLines={1}>
-                {district !== 'all' ? `${district}, ${regionName}` : regionName}
-              </Text>
             </View>
             <View style={styles.avatar}>
               <Text style={styles.avatarText}>W</Text>
             </View>
           </View>
+          </Reveal>
 
-          <ImageBackground
-            source={HERO_IMAGE}
+          <Reveal delay={40}>
+          <HeroReel
+            images={HERO_IMAGES}
             style={[styles.hero, isNarrow && styles.heroCompact]}
-            imageStyle={styles.heroImage}
           >
             <View style={styles.heroOverlay}>
-              <Text style={styles.heroKicker}>UGANDAN FOOD, DISTRICT TO DISTRICT</Text>
+              <Text style={styles.heroKicker}>NJALA · UGANDAN FOOD, DISTRICT TO DISTRICT</Text>
               <Text style={styles.heroTitle}>Top tastes from every corner of Uganda.</Text>
               <Text style={styles.heroSub}>
                 Rolex in Jinja, malewa in Mbale, eshabwe in Mbarara, kalo in Gulu and much more.
               </Text>
-              <Pressable
+              <PressableScale
                 style={styles.heroButton}
-                onPress={() => handleRegion('all')}
+                onPress={openDistrictSheet}
                 accessibilityRole="button"
+                accessibilityLabel="Explore all districts in Uganda"
               >
                 <Text style={styles.heroButtonText}>Explore all districts</Text>
                 <Ionicons name="arrow-forward" style={styles.heroButtonIcon} />
-              </Pressable>
+              </PressableScale>
             </View>
-          </ImageBackground>
+          </HeroReel>
+          </Reveal>
 
+          <Reveal delay={80}>
           <View style={styles.searchWrap}>
             <SearchBar
               term={term}
@@ -174,7 +220,9 @@ const SearchScreen = () => {
               onTermSubmit={() => searchApi(term)}
             />
           </View>
+          </Reveal>
 
+          <Reveal delay={110}>
           <Text style={styles.pickerLabel}>Choose your region</Text>
           <ScrollView
             horizontal
@@ -240,8 +288,10 @@ const SearchScreen = () => {
               })}
             </ScrollView>
           )}
+          </Reveal>
 
           {/* AI craving finder */}
+          <Reveal delay={140}>
           <View style={styles.aiCard}>
             <View style={styles.aiHeader}>
               <View style={styles.aiIconWrap}>
@@ -265,14 +315,14 @@ const SearchScreen = () => {
                 returnKeyType="search"
                 accessibilityLabel="Describe what you want to eat"
               />
-              <Pressable
+              <PressableScale
                 style={styles.aiButton}
                 onPress={() => runCraving()}
                 accessibilityRole="button"
                 accessibilityLabel="Find my dish"
               >
                 <Ionicons name="arrow-forward" style={styles.aiButtonIcon} />
-              </Pressable>
+              </PressableScale>
             </View>
             <ScrollView
               horizontal
@@ -302,9 +352,9 @@ const SearchScreen = () => {
                     Try a dish name, a district, a budget like “under 10k”, or “vegetarian”.
                   </Text>
                 ) : (
-                  aiResults.map((dish) => (
+                  aiResults.map((dish, index) => (
+                    <Reveal key={`${dish.restaurantId}-${dish.name}`} delay={Math.min(index, 4) * 30}>
                     <Pressable
-                      key={`${dish.restaurantId}-${dish.name}`}
                       style={styles.aiResultRow}
                       onPress={() => openDish(dish)}
                     >
@@ -318,13 +368,16 @@ const SearchScreen = () => {
                       </View>
                       <Text style={styles.aiResultPrice}>{formatUGX(dish.price)}</Text>
                     </Pressable>
+                    </Reveal>
                   ))
                 )}
               </View>
             )}
           </View>
+          </Reveal>
 
           {/* Category chips */}
+          <Reveal delay={170}>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -348,6 +401,7 @@ const SearchScreen = () => {
               );
             })}
           </ScrollView>
+          </Reveal>
 
           {isDemo && (
             <View style={styles.demoBanner}>
@@ -360,6 +414,7 @@ const SearchScreen = () => {
 
           {/* AI picks */}
           {aiPicks.length > 0 && (
+            <Reveal delay={190}>
             <View style={styles.trendingSection}>
               <View style={styles.sectionHeader}>
                 <View>
@@ -373,9 +428,9 @@ const SearchScreen = () => {
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={styles.dishRow}
               >
-                {aiPicks.map((dish) => (
-                  <Pressable
-                    key={`${dish.restaurantId}-${dish.name}`}
+                {aiPicks.map((dish, index) => (
+                  <Reveal key={`${dish.restaurantId}-${dish.name}`} delay={Math.min(index, 4) * 35}>
+                  <PressableScale
                     style={[styles.dishCard, isNarrow && styles.dishCardNarrow]}
                     onPress={() => openDish(dish)}
                     accessibilityRole="button"
@@ -398,10 +453,12 @@ const SearchScreen = () => {
                         <Text style={styles.dishRatingText}>{dish.rating}</Text>
                       </View>
                     </View>
-                  </Pressable>
+                  </PressableScale>
+                  </Reveal>
                 ))}
               </ScrollView>
             </View>
+            </Reveal>
           )}
 
           {isLoading ? (
@@ -420,22 +477,23 @@ const SearchScreen = () => {
           ) : (
             <>
               {showTrending && trending.length > 0 && (
+                <Reveal delay={200}>
                 <View style={styles.trendingSection}>
                   <View style={styles.sectionHeader}>
                     <View>
                       <Text style={styles.sectionTitle}>Dishes people love</Text>
                       <Text style={styles.sectionSub}>Across {areaLabel}</Text>
                     </View>
-                    <Text style={styles.sectionHint}>Tap to order</Text>
+                    <Text style={styles.sectionHint}>Tap to view</Text>
                   </View>
                   <ScrollView
                     horizontal
                     showsHorizontalScrollIndicator={false}
                     contentContainerStyle={styles.dishRow}
                   >
-                    {trending.map((dish) => (
-                      <Pressable
-                        key={`${dish.restaurantId}-${dish.name}`}
+                    {trending.map((dish, index) => (
+                      <Reveal key={`${dish.restaurantId}-${dish.name}`} delay={Math.min(index, 4) * 35}>
+                      <PressableScale
                         style={styles.dishCard}
                         onPress={() => openDish(dish)}
                         accessibilityRole="button"
@@ -453,10 +511,12 @@ const SearchScreen = () => {
                             <Text style={styles.dishRatingText}>{dish.rating}</Text>
                           </View>
                         </View>
-                      </Pressable>
+                      </PressableScale>
+                      </Reveal>
                     ))}
                   </ScrollView>
                 </View>
+                </Reveal>
               )}
 
               <ResultsList
@@ -477,6 +537,95 @@ const SearchScreen = () => {
           </Text>
         </ScrollView>
       </View>
+
+      <Modal
+        visible={showDistricts}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowDistricts(false)}
+      >
+        <View style={styles.sheetOverlay}>
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={() => setShowDistricts(false)}
+            accessibilityLabel="Close district list"
+          />
+          <View style={styles.sheet}>
+            <View style={styles.sheetHeader}>
+              <View style={{ flex: 1, paddingRight: 12 }}>
+                <Text style={styles.sheetTitle}>All districts</Text>
+                <Text style={styles.sheetSub}>
+                  Pick a district to see its top-rated kitchens.
+                </Text>
+              </View>
+              <PressableScale
+                style={styles.sheetClose}
+                onPress={() => setShowDistricts(false)}
+                accessibilityRole="button"
+                accessibilityLabel="Close district list"
+              >
+                <Ionicons name="close" style={styles.sheetCloseIcon} />
+              </PressableScale>
+            </View>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.sheetBody}
+            >
+              {REGIONS.filter((item) => item.id !== 'all').map((item) => (
+                <View key={item.id} style={styles.sheetGroup}>
+                  <Text style={styles.sheetGroupTitle}>{item.name} Uganda</Text>
+                  <View style={styles.sheetGrid}>
+                    {getDistricts(item.id)
+                      .map((name) => ({
+                        name,
+                        count: DEMO_BUSINESSES.filter((business) => business.district === name).length,
+                      }))
+                      .filter((entry) => entry.count > 0)
+                      .map(({ name, count }) => {
+                      const active = district === name;
+                      return (
+                        <Pressable
+                          key={name}
+                          style={[styles.sheetChip, active && styles.sheetChipActive]}
+                          onPress={() => selectDistrictFromSheet(name)}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Show kitchens in ${name}`}
+                          accessibilityState={{ selected: active }}
+                        >
+                          <Text
+                            style={[
+                              styles.sheetChipText,
+                              active && styles.sheetChipTextActive,
+                            ]}
+                          >
+                            {name}
+                          </Text>
+                          <Text
+                            style={[
+                              styles.sheetChipCount,
+                              active && styles.sheetChipTextActive,
+                            ]}
+                          >
+                            {count} {count === 1 ? 'kitchen' : 'kitchens'}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </View>
+              ))}
+              <PressableScale
+                style={styles.sheetAllButton}
+                onPress={showAllDistrictsFromSheet}
+                accessibilityRole="button"
+                accessibilityLabel="Show kitchens in all districts"
+              >
+                <Text style={styles.sheetAllButtonText}>Show all districts</Text>
+              </PressableScale>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -516,6 +665,13 @@ const styles = StyleSheet.create({
     paddingTop: 14,
     paddingBottom: 12,
     gap: 12,
+  },
+  brand: {
+    fontSize: 26,
+    fontWeight: '800',
+    color: colors.ink,
+    letterSpacing: -0.8,
+    marginBottom: 1,
   },
   locationRow: {
     flexDirection: 'row',
@@ -562,9 +718,6 @@ const styles = StyleSheet.create({
   },
   heroCompact: {
     height: 210,
-  },
-  heroImage: {
-    borderRadius: 20,
   },
   heroOverlay: {
     flex: 1,
@@ -1023,6 +1176,109 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingHorizontal: 20,
     lineHeight: 16,
+  },
+  /* District sheet */
+  sheetOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+  sheet: {
+    width: '100%',
+    maxWidth: 520,
+    maxHeight: '84%',
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingTop: 18,
+  },
+  sheetHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+  },
+  sheetTitle: {
+    fontSize: 21,
+    fontWeight: '800',
+    color: colors.ink,
+    letterSpacing: -0.4,
+  },
+  sheetSub: {
+    fontSize: 12,
+    color: colors.soft,
+    marginTop: 3,
+    lineHeight: 17,
+  },
+  sheetClose: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: colors.surfaceMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sheetCloseIcon: {
+    fontSize: 18,
+    color: colors.ink,
+  },
+  sheetBody: {
+    paddingHorizontal: 20,
+    paddingBottom: 28,
+  },
+  sheetGroup: {
+    marginBottom: 16,
+  },
+  sheetGroupTitle: {
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+    color: colors.muted,
+    marginBottom: 8,
+  },
+  sheetGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  sheetChip: {
+    backgroundColor: colors.surfaceMuted,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  sheetChipActive: {
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
+  },
+  sheetChipText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.ink,
+  },
+  sheetChipCount: {
+    fontSize: 10,
+    color: colors.muted,
+    marginTop: 1,
+  },
+  sheetChipTextActive: {
+    color: '#fff',
+  },
+  sheetAllButton: {
+    alignItems: 'center',
+    backgroundColor: colors.ink,
+    borderRadius: 999,
+    paddingVertical: 13,
+    marginTop: 4,
+  },
+  sheetAllButtonText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '800',
   },
 });
 

@@ -2,19 +2,43 @@
 // The shape matches the Yelp business object so the UI code stays the same.
 // Every kitchen is top-rated (4.6+) and covers a different district of Uganda.
 
-const rolex = require('../../assets/food/rolex.jpg');
-const matooke = require('../../assets/food/matooke.jpg');
-const luwombo = require('../../assets/food/luwombo.jpg');
-const muchomo = require('../../assets/food/muchomo.jpg');
-const pilau = require('../../assets/food/pilau.jpg');
-const nsenene = require('../../assets/food/nsenene.jpg');
-const kikomando = require('../../assets/food/kikomando.jpg');
-const juice = require('../../assets/food/juice.jpg');
-const fish = require('../../assets/food/fish.jpg');
-const malewa = require('../../assets/food/malewa.jpg');
-const kalo = require('../../assets/food/kalo.jpg');
-const malakwang = require('../../assets/food/malakwang.jpg');
+const africanTea = require('../../assets/food/african-tea.jpg');
+const atapa = require('../../assets/food/atapa.jpg');
+const beans = require('../../assets/food/beans.jpg');
+const bufukye = require('../../assets/food/bufukye.jpg');
+const chai = require('../../assets/food/chai.jpg');
+const chapati = require('../../assets/food/chapati.jpg');
+const chips = require('../../assets/food/chips.jpg');
 const eshabwe = require('../../assets/food/eshabwe.jpg');
+const eshabweDip = require('../../assets/food/eshabwe-dip.jpg');
+const fish = require('../../assets/food/fish.jpg');
+const fishFilletChips = require('../../assets/food/fish-fillet-chips.jpg');
+const gonja = require('../../assets/food/gonja.jpg');
+const greens = require('../../assets/food/greens.jpg');
+const kachumbari = require('../../assets/food/kachumbari.jpg');
+const kalo = require('../../assets/food/kalo.jpg');
+const katogo = require('../../assets/food/katogo.jpg');
+const kikomando = require('../../assets/food/kikomando.jpg');
+const luwombo = require('../../assets/food/luwombo.jpg');
+const malakwang = require('../../assets/food/malakwang.jpg');
+const malakwangFish = require('../../assets/food/malakwang-fish.jpg');
+const malewa = require('../../assets/food/malewa.jpg');
+const matooke = require('../../assets/food/matooke.jpg');
+const matookeGroundnut = require('../../assets/food/matooke-groundnut.jpg');
+const matookePlain = require('../../assets/food/matooke-plain.jpg');
+const milk = require('../../assets/food/milk.jpg');
+const muchomo = require('../../assets/food/muchomo.jpg');
+const nilePerch = require('../../assets/food/nile-perch.jpg');
+const nsenene = require('../../assets/food/nsenene.jpg');
+const obushera = require('../../assets/food/obushera.jpg');
+const odii = require('../../assets/food/odii.jpg');
+const pilau = require('../../assets/food/pilau.jpg');
+const rolex = require('../../assets/food/rolex.jpg');
+const rolexChicken = require('../../assets/food/rolex-chicken.jpg');
+const rolexJju = require('../../assets/food/rolex-jju.jpg');
+const samosa = require('../../assets/food/samosa.jpg');
+const smokedFishAtapa = require('../../assets/food/smoked-fish-atapa.jpg');
+const ugandanMeal = require('../../assets/food/ugandan-meal.jpg');
 
 export const REGIONS = [
   {
@@ -72,7 +96,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Buganda',
     categories: [{ title: 'Rolex' }, { title: 'Chapati' }, { title: 'Breakfast' }],
     image: rolex,
-    photos: [rolex, kikomando, juice],
+    photos: [rolex, rolexJju, chapati, africanTea],
     location: { display_address: ['Bombo Road, Wandegeya', 'Kampala, Uganda'] },
     display_phone: '+256 772 555 101',
     deliveryTime: '15–25 min',
@@ -82,9 +106,9 @@ export const DEMO_BUSINESSES = [
     signature: 'Rolex ya Nyama',
     menu: [
       { name: 'Rolex ya Nyama', description: 'Chapati rolled with beef, eggs, cabbage and tomato', price: 9000, image: rolex, tags: ['beef', 'street'] },
-      { name: 'Rolex ya Jju', description: 'Vegetable rolex with eggs, cabbage, tomato and onion', price: 6000, image: rolex, tags: ['vegetarian', 'budget'] },
-      { name: 'Chapati', description: 'Soft layered chapati, cooked to order', price: 1500, image: rolex, tags: ['vegetarian', 'budget'] },
-      { name: 'African Tea', description: 'Spiced milk tea', price: 2000, image: juice, tags: ['drink', 'budget'] },
+      { name: 'Rolex ya Jju', description: 'Vegetable rolex with eggs, cabbage, tomato and onion', price: 6000, image: rolexJju, tags: ['vegetarian', 'budget'] },
+      { name: 'Chapati', description: 'Soft layered chapati, cooked to order', price: 1500, image: chapati, tags: ['vegetarian', 'budget'] },
+      { name: 'African Tea', description: 'Spiced milk tea', price: 2000, image: africanTea, tags: ['drink', 'budget'] },
     ],
   },
   {
@@ -97,8 +121,8 @@ export const DEMO_BUSINESSES = [
     district: 'Kampala',
     subregion: 'Buganda',
     categories: [{ title: 'Matooke' }, { title: 'Groundnut Sauce' }, { title: 'Local Food' }],
-    image: matooke,
-    photos: [matooke, luwombo, juice],
+    image: matookeGroundnut,
+    photos: [matookeGroundnut, matooke, greens, smokedFishAtapa],
     location: { display_address: ['Ntinda Road, Ntinda', 'Kampala, Uganda'] },
     display_phone: '+256 772 555 102',
     deliveryTime: '25–35 min',
@@ -107,10 +131,10 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'home', 'vegetarian', 'filling'],
     signature: 'Matooke & Groundnut',
     menu: [
-      { name: 'Matooke & Groundnut', description: 'Steamed matooke with rich binyebwa sauce', price: 12000, image: matooke, tags: ['vegetarian', 'filling'] },
+      { name: 'Matooke & Groundnut', description: 'Steamed matooke with rich binyebwa sauce', price: 12000, image: matookeGroundnut, tags: ['vegetarian', 'filling'] },
       { name: 'Matooke & Beans', description: 'Steamed matooke with beans in tomato sauce', price: 9000, image: matooke, tags: ['vegetarian', 'budget'] },
-      { name: 'Binyebwa Bowl', description: 'Groundnut sauce with smoked fish', price: 8000, image: matooke, tags: ['fish'] },
-      { name: 'Greens', description: 'Steamed dodo and nakati', price: 5000, image: matooke, tags: ['vegetarian'] },
+      { name: 'Binyebwa Bowl', description: 'Groundnut sauce with smoked fish', price: 8000, image: smokedFishAtapa, tags: ['fish'] },
+      { name: 'Greens', description: 'Steamed dodo and nakati', price: 5000, image: greens, tags: ['vegetarian'] },
     ],
   },
   {
@@ -124,7 +148,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Buganda',
     categories: [{ title: 'Luwombo' }, { title: 'Traditional' }, { title: 'Chicken' }],
     image: luwombo,
-    photos: [luwombo, matooke, pilau],
+    photos: [luwombo, matookePlain],
     location: { display_address: ['Prince Charles Drive, Kololo', 'Kampala, Uganda'] },
     display_phone: '+256 772 555 103',
     deliveryTime: '35–45 min',
@@ -136,7 +160,7 @@ export const DEMO_BUSINESSES = [
       { name: 'Chicken Luwombo', description: 'Chicken steamed in banana leaf with groundnut sauce', price: 28000, image: luwombo, tags: ['chicken', 'treat'] },
       { name: 'Beef Luwombo', description: 'Beef steamed in banana leaf with mushrooms', price: 24000, image: luwombo, tags: ['beef', 'treat'] },
       { name: 'Mushroom Luwombo', description: 'Mushrooms and groundnut sauce in banana leaf', price: 18000, image: luwombo, tags: ['vegetarian'] },
-      { name: 'Matooke', description: 'Steamed matooke side', price: 5000, image: matooke, tags: ['vegetarian'] },
+      { name: 'Matooke', description: 'Steamed matooke side', price: 5000, image: matookePlain, tags: ['vegetarian'] },
     ],
   },
   {
@@ -150,7 +174,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Buganda',
     categories: [{ title: 'Muchomo' }, { title: 'BBQ' }, { title: 'Nsenene' }],
     image: muchomo,
-    photos: [muchomo, nsenene, pilau],
+    photos: [muchomo, gonja, kachumbari],
     location: { display_address: ['Ggaba Road, Kabalagala', 'Kampala, Uganda'] },
     display_phone: '+256 772 555 104',
     deliveryTime: '20–30 min',
@@ -161,8 +185,8 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Beef Muchomo', description: 'Charcoal grilled beef skewers with kachumbari', price: 12000, image: muchomo, tags: ['beef', 'grill'] },
       { name: 'Goat Muchomo', description: 'Grilled goat ribs with pepper and onions', price: 15000, image: muchomo, tags: ['goat', 'spicy'] },
-      { name: 'Roasted Plantain', description: 'Gonja roasted over charcoal', price: 5000, image: muchomo, tags: ['vegetarian', 'snack'] },
-      { name: 'Kachumbari', description: 'Tomato, onion and coriander salad', price: 3000, image: muchomo, tags: ['vegetarian'] },
+      { name: 'Roasted Plantain', description: 'Gonja roasted over charcoal', price: 5000, image: gonja, tags: ['vegetarian', 'snack'] },
+      { name: 'Kachumbari', description: 'Tomato, onion and coriander salad', price: 3000, image: kachumbari, tags: ['vegetarian'] },
     ],
   },
   {
@@ -176,7 +200,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Buganda',
     categories: [{ title: 'Nsenene' }, { title: 'Snacks' }, { title: 'Street Food' }],
     image: nsenene,
-    photos: [nsenene, muchomo, juice],
+    photos: [nsenene],
     location: { display_address: ['Masaka Town Centre', 'Masaka, Uganda'] },
     display_phone: '+256 772 555 106',
     deliveryTime: '15–25 min',
@@ -201,7 +225,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Buganda',
     categories: [{ title: 'Fish' }, { title: 'Muchomo' }, { title: 'Grill' }],
     image: fish,
-    photos: [fish, muchomo, juice],
+    photos: [fish, fishFilletChips, nilePerch, chips],
     location: { display_address: ['Kitoro, Entebbe', 'Wakiso, Uganda'] },
     display_phone: '+256 772 555 109',
     deliveryTime: '40–55 min',
@@ -211,9 +235,9 @@ export const DEMO_BUSINESSES = [
     signature: 'Whole Grilled Tilapia',
     menu: [
       { name: 'Whole Grilled Tilapia', description: 'Tilapia with chips, kachumbari and lemon', price: 25000, image: fish, tags: ['fish', 'treat'] },
-      { name: 'Fish Fillet & Chips', description: 'Nile perch fillet with chips', price: 18000, image: fish, tags: ['fish'] },
-      { name: 'Nile Perch', description: 'Grilled Nile perch with matooke', price: 30000, image: fish, tags: ['fish', 'treat'] },
-      { name: 'Chips', description: 'Hand-cut potato chips', price: 5000, image: fish, tags: ['vegetarian'] },
+      { name: 'Fish Fillet & Chips', description: 'Nile perch fillet with chips', price: 18000, image: fishFilletChips, tags: ['fish'] },
+      { name: 'Nile Perch', description: 'Grilled Nile perch with matooke', price: 30000, image: nilePerch, tags: ['fish', 'treat'] },
+      { name: 'Chips', description: 'Hand-cut potato chips', price: 5000, image: chips, tags: ['vegetarian'] },
     ],
   },
   {
@@ -226,8 +250,8 @@ export const DEMO_BUSINESSES = [
     district: 'Wakiso',
     subregion: 'Buganda',
     categories: [{ title: 'Katogo' }, { title: 'Matooke' }, { title: 'Breakfast' }],
-    image: matooke,
-    photos: [matooke, rolex, juice],
+    image: katogo,
+    photos: [katogo, rolexJju, africanTea],
     location: { display_address: ['Kampala Road, Entebbe', 'Wakiso, Uganda'] },
     display_phone: '+256 772 555 111',
     deliveryTime: '20–30 min',
@@ -236,10 +260,10 @@ export const DEMO_BUSINESSES = [
     aiTags: ['breakfast', 'budget', 'filling', 'home'],
     signature: 'Katogo ya Binyebwa',
     menu: [
-      { name: 'Katogo ya Binyebwa', description: 'Matooke and cassava simmered in groundnut sauce', price: 8000, image: matooke, tags: ['breakfast', 'vegetarian'] },
-      { name: 'Katogo ya Nyama', description: 'Matooke one-pot with beef and greens', price: 12000, image: matooke, tags: ['breakfast', 'beef'] },
-      { name: 'Rolex ya Jju', description: 'Vegetable rolex with eggs and cabbage', price: 6000, image: rolex, tags: ['breakfast', 'vegetarian'] },
-      { name: 'African Tea', description: 'Spiced milk tea', price: 2000, image: juice, tags: ['drink'] },
+      { name: 'Katogo ya Binyebwa', description: 'Matooke and cassava simmered in groundnut sauce', price: 8000, image: katogo, tags: ['breakfast', 'vegetarian'] },
+      { name: 'Katogo ya Nyama', description: 'Matooke one-pot with beef and greens', price: 12000, image: katogo, tags: ['breakfast', 'beef'] },
+      { name: 'Rolex ya Jju', description: 'Vegetable rolex with eggs and cabbage', price: 6000, image: rolexJju, tags: ['breakfast', 'vegetarian'] },
+      { name: 'African Tea', description: 'Spiced milk tea', price: 2000, image: africanTea, tags: ['drink'] },
     ],
   },
   {
@@ -253,7 +277,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Buganda',
     categories: [{ title: 'Kikomando' }, { title: 'Chapati' }, { title: 'Beans' }],
     image: kikomando,
-    photos: [kikomando, rolex, juice],
+    photos: [kikomando, beans, chapati],
     location: { display_address: ['Jinja Road, Mukono Town', 'Mukono, Uganda' ] },
     display_phone: '+256 772 555 107',
     deliveryTime: '15–20 min',
@@ -264,8 +288,8 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Kikomando', description: 'Chopped chapati mixed with beans and vegetables', price: 5000, image: kikomando, tags: ['budget', 'vegetarian'] },
       { name: 'Kikomando Special', description: 'Kikomando with egg and avocado', price: 8000, image: kikomando, tags: ['vegetarian', 'filling'] },
-      { name: 'Chapati', description: 'Soft layered chapati', price: 1500, image: rolex, tags: ['budget', 'vegetarian'] },
-      { name: 'Beans', description: 'Beans in tomato sauce', price: 3000, image: kikomando, tags: ['vegetarian', 'budget'] },
+      { name: 'Chapati', description: 'Soft layered chapati', price: 1500, image: chapati, tags: ['budget', 'vegetarian'] },
+      { name: 'Beans', description: 'Beans in tomato sauce', price: 3000, image: beans, tags: ['vegetarian', 'budget'] },
     ],
   },
   {
@@ -279,7 +303,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Buganda',
     categories: [{ title: 'Muchomo' }, { title: 'Gonja' }, { title: 'Street Food' }],
     image: muchomo,
-    photos: [muchomo, nsenene, juice],
+    photos: [muchomo, gonja],
     location: { display_address: ['Mityana Road', 'Mityana, Uganda'] },
     display_phone: '+256 772 555 112',
     deliveryTime: '20–30 min',
@@ -288,7 +312,7 @@ export const DEMO_BUSINESSES = [
     aiTags: ['snack', 'budget', 'grill', 'meat', 'street'],
     signature: 'Roasted Gonja & Goat',
     menu: [
-      { name: 'Roasted Gonja', description: 'Sweet plantain roasted over charcoal', price: 2000, image: muchomo, tags: ['snack', 'vegetarian', 'budget'] },
+      { name: 'Roasted Gonja', description: 'Sweet plantain roasted over charcoal', price: 2000, image: gonja, tags: ['snack', 'vegetarian', 'budget'] },
       { name: 'Goat Muchomo', description: 'Grilled goat skewers with pepper', price: 12000, image: muchomo, tags: ['goat', 'grill'] },
       { name: 'Beef Muchomo', description: 'Charcoal grilled beef with kachumbari', price: 10000, image: muchomo, tags: ['beef', 'grill'] },
     ],
@@ -306,7 +330,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Busoga',
     categories: [{ title: 'Rolex' }, { title: 'Chapati' }, { title: 'Breakfast' }],
     image: rolex,
-    photos: [rolex, kikomando, juice],
+    photos: [rolex, rolexChicken, kikomando, africanTea],
     location: { display_address: ['Main Street, Jinja', 'Jinja, Uganda'] },
     display_phone: '+256 772 555 113',
     deliveryTime: '15–25 min',
@@ -316,9 +340,9 @@ export const DEMO_BUSINESSES = [
     signature: 'Jinja Rolex Special',
     menu: [
       { name: 'Jinja Rolex Special', description: 'Chapati with eggs, tomato, onion and cabbage', price: 6000, image: rolex, tags: ['breakfast', 'vegetarian'] },
-      { name: 'Chicken Rolex', description: 'Chapati with chicken and eggs', price: 10000, image: rolex, tags: ['chicken'] },
+      { name: 'Chicken Rolex', description: 'Chapati with chicken and eggs', price: 10000, image: rolexChicken, tags: ['chicken'] },
       { name: 'Chapati & Beans', description: 'Soft chapati with beans in tomato sauce', price: 5000, image: kikomando, tags: ['vegetarian', 'budget'] },
-      { name: 'African Tea', description: 'Spiced milk tea', price: 2000, image: juice, tags: ['drink'] },
+      { name: 'African Tea', description: 'Spiced milk tea', price: 2000, image: africanTea, tags: ['drink'] },
     ],
   },
   {
@@ -332,7 +356,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Bugisu',
     categories: [{ title: 'Malewa' }, { title: 'Traditional' }, { title: 'Bugisu' }],
     image: malewa,
-    photos: [malewa, kalo, matooke],
+    photos: [malewa, bufukye, eshabweDip],
     location: { display_address: ['Republic Street, Mbale', 'Mbale, Uganda' ] },
     display_phone: '+256 772 555 114',
     deliveryTime: '25–35 min',
@@ -343,8 +367,8 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Malewa & Atapa', description: 'Smoked bamboo shoots in groundnut sauce with millet atapa', price: 15000, image: malewa, tags: ['traditional', 'vegetarian'] },
       { name: 'Malewa with Smoked Fish', description: 'Bamboo shoot sauce with smoked fish and simsim', price: 18000, image: malewa, tags: ['fish', 'protein'] },
-      { name: 'Bufukye', description: 'Mashed sweet potato, cassava and beans', price: 8000, image: matooke, tags: ['vegetarian', 'filling'] },
-      { name: 'Eshabwe Dip', description: 'Whipped ghee sauce with rock salt', price: 5000, image: eshabwe, tags: ['vegetarian'] },
+      { name: 'Bufukye', description: 'Mashed sweet potato, cassava and beans', price: 8000, image: bufukye, tags: ['vegetarian', 'filling'] },
+      { name: 'Eshabwe Dip', description: 'Whipped ghee sauce with rock salt', price: 5000, image: eshabweDip, tags: ['vegetarian'] },
     ],
   },
   {
@@ -357,8 +381,8 @@ export const DEMO_BUSINESSES = [
     district: 'Tororo',
     subregion: 'Bugisu',
     categories: [{ title: 'Malakwang' }, { title: 'Atapa' }, { title: 'Local Food' }],
-    image: malakwang,
-    photos: [malakwang, kalo, matooke],
+    image: malakwangFish,
+    photos: [malakwangFish, atapa, greens],
     location: { display_address: ['Station Road, Tororo', 'Tororo, Uganda' ] },
     display_phone: '+256 772 555 115',
     deliveryTime: '25–35 min',
@@ -367,10 +391,10 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'vegetarian', 'traditional', 'budget'],
     signature: 'Malakwang & Atapa',
     menu: [
-      { name: 'Malakwang & Atapa', description: 'Sour hibiscus leaf sauce with groundnut paste and atapa', price: 9000, image: malakwang, tags: ['vegetarian', 'traditional'] },
-      { name: 'Malakwang with Fish', description: 'Malakwang cooked with smoked fish', price: 12000, image: malakwang, tags: ['fish'] },
-      { name: 'Eboo', description: 'Cowpea leaves with groundnut paste', price: 7000, image: malakwang, tags: ['vegetarian'] },
-      { name: 'Atapa', description: 'Stiff millet and cassava bread', price: 3000, image: kalo, tags: ['vegetarian'] },
+      { name: 'Malakwang & Atapa', description: 'Sour hibiscus leaf sauce with groundnut paste and atapa', price: 9000, image: atapa, tags: ['vegetarian', 'traditional'] },
+      { name: 'Malakwang with Fish', description: 'Malakwang cooked with smoked fish', price: 12000, image: malakwangFish, tags: ['fish'] },
+      { name: 'Eboo', description: 'Cowpea leaves with groundnut paste', price: 7000, image: greens, tags: ['vegetarian'] },
+      { name: 'Atapa', description: 'Stiff millet and cassava bread', price: 3000, image: atapa, tags: ['vegetarian'] },
     ],
   },
   {
@@ -383,8 +407,8 @@ export const DEMO_BUSINESSES = [
     district: 'Soroti',
     subregion: 'Teso',
     categories: [{ title: 'Atapa' }, { title: 'Eboo' }, { title: 'Local Food' }],
-    image: kalo,
-    photos: [kalo, malakwang, matooke],
+    image: atapa,
+    photos: [atapa, smokedFishAtapa, malakwang],
     location: { display_address: ['Soroti Main Market', 'Soroti, Uganda' ] },
     display_phone: '+256 772 555 116',
     deliveryTime: '25–35 min',
@@ -393,9 +417,9 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'traditional', 'vegetarian', 'budget'],
     signature: 'Atapa with Eboo',
     menu: [
-      { name: 'Atapa with Eboo', description: 'Sorghum atapa with cowpea leaves and groundnut paste', price: 9000, image: kalo, tags: ['vegetarian', 'traditional'] },
+      { name: 'Atapa with Eboo', description: 'Sorghum atapa with cowpea leaves and groundnut paste', price: 9000, image: atapa, tags: ['vegetarian', 'traditional'] },
       { name: 'Atapa with Malakwang', description: 'Sorghum atapa with sour hibiscus leaf sauce', price: 9000, image: malakwang, tags: ['vegetarian'] },
-      { name: 'Smoked Fish & Atapa', description: 'Lake Kyoga smoked fish with atapa', price: 13000, image: fish, tags: ['fish', 'protein'] },
+      { name: 'Smoked Fish & Atapa', description: 'Lake Kyoga smoked fish with atapa', price: 13000, image: smokedFishAtapa, tags: ['fish', 'protein'] },
     ],
   },
   {
@@ -409,7 +433,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Busia',
     categories: [{ title: 'Pilau' }, { title: 'Samosa' }, { title: 'Street Food' }],
     image: pilau,
-    photos: [pilau, rolex, juice],
+    photos: [pilau, samosa, chai],
     location: { display_address: ['Customs Road, Busia', 'Busia, Uganda' ] },
     display_phone: '+256 772 555 117',
     deliveryTime: '20–30 min',
@@ -420,8 +444,8 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Beef Pilau', description: 'Spiced rice with beef and kachumbari', price: 8000, image: pilau, tags: ['beef', 'spicy'] },
       { name: 'Chicken Pilau', description: 'Spiced rice with chicken and avocado', price: 10000, image: pilau, tags: ['chicken'] },
-      { name: 'Beef Samosa', description: 'Crisp fried pastry with spiced beef, two pieces', price: 2000, image: pilau, tags: ['snack', 'beef', 'budget'] },
-      { name: 'Chai', description: 'Sweet spiced tea', price: 1500, image: juice, tags: ['drink'] },
+      { name: 'Beef Samosa', description: 'Crisp fried pastry with spiced beef, two pieces', price: 2000, image: samosa, tags: ['snack', 'beef', 'budget'] },
+      { name: 'Chai', description: 'Sweet spiced tea', price: 1500, image: chai, tags: ['drink'] },
     ],
   },
 
@@ -437,7 +461,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Acholi',
     categories: [{ title: 'Kalo' }, { title: 'Kwon Kal' }, { title: 'Traditional' }],
     image: kalo,
-    photos: [kalo, malakwang, matooke],
+    photos: [kalo, malakwang, odii, atapa],
     location: { display_address: ['Acholi Road, Gulu', 'Gulu, Uganda' ] },
     display_phone: '+256 772 555 118',
     deliveryTime: '25–35 min',
@@ -447,9 +471,9 @@ export const DEMO_BUSINESSES = [
     signature: 'Kwon Kal & Malakwang',
     menu: [
       { name: 'Kwon Kal & Malakwang', description: 'Stiff millet bread with sour hibiscus and groundnut sauce', price: 12000, image: kalo, tags: ['traditional', 'vegetarian'] },
-      { name: 'Kwon Kal & Boo', description: 'Millet bread with cowpea leaves and okra', price: 11000, image: kalo, tags: ['vegetarian'] },
-      { name: 'Kwon Kal & Smoked Fish', description: 'Millet bread with smoked fish in groundnut sauce', price: 15000, image: fish, tags: ['fish', 'protein'] },
-      { name: 'Odii', description: 'Groundnut and sesame paste side', price: 4000, image: kalo, tags: ['vegetarian'] },
+      { name: 'Kwon Kal & Boo', description: 'Millet bread with cowpea leaves and okra', price: 11000, image: atapa, tags: ['vegetarian'] },
+      { name: 'Kwon Kal & Smoked Fish', description: 'Millet bread with smoked fish in groundnut sauce', price: 15000, image: malakwang, tags: ['fish', 'protein'] },
+      { name: 'Odii', description: 'Groundnut and sesame paste side', price: 4000, image: odii, tags: ['vegetarian'] },
     ],
   },
   {
@@ -463,7 +487,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Acholi',
     categories: [{ title: 'Malakwang' }, { title: 'Boo' }, { title: 'Local Food' }],
     image: malakwang,
-    photos: [malakwang, kalo, matooke],
+    photos: [malakwang, greens, kalo],
     location: { display_address: ['Gulu Main Market', 'Gulu, Uganda' ] },
     display_phone: '+256 772 555 119',
     deliveryTime: '20–30 min',
@@ -472,7 +496,7 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'vegetarian', 'traditional', 'budget'],
     signature: 'Malakwang & Boo',
     menu: [
-      { name: 'Malakwang & Boo', description: 'Sour hibiscus and cowpea leaves with groundnut paste', price: 10000, image: malakwang, tags: ['vegetarian', 'traditional'] },
+      { name: 'Malakwang & Boo', description: 'Sour hibiscus and cowpea leaves with groundnut paste', price: 10000, image: greens, tags: ['vegetarian', 'traditional'] },
       { name: 'Malakwang with Beef', description: 'Malakwang sauce with tender beef', price: 14000, image: malakwang, tags: ['beef'] },
       { name: 'Kwon Kal', description: 'Stiff millet and cassava bread', price: 4000, image: kalo, tags: ['vegetarian'] },
     ],
@@ -487,8 +511,8 @@ export const DEMO_BUSINESSES = [
     district: 'Lira',
     subregion: 'Lango',
     categories: [{ title: 'Odii' }, { title: 'Boo' }, { title: 'Traditional' }],
-    image: kalo,
-    photos: [kalo, malakwang, matooke],
+    image: bufukye,
+    photos: [bufukye, kalo, greens, malakwang],
     location: { display_address: ['Lira Town Centre', 'Lira, Uganda' ] },
     display_phone: '+256 772 555 120',
     deliveryTime: '25–35 min',
@@ -497,10 +521,10 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'traditional', 'vegetarian', 'protein'],
     signature: 'Agira & Odii',
     menu: [
-      { name: 'Agira & Odii', description: 'Mashed pigeon peas with groundnut and sesame paste', price: 10000, image: kalo, tags: ['vegetarian', 'protein'] },
-      { name: 'Boo & Kalo', description: 'Cowpea leaves with groundnut paste and millet bread', price: 9000, image: malakwang, tags: ['vegetarian'] },
-      { name: 'Potokono', description: 'Pumpkin leaves cooked with groundnut paste', price: 7000, image: malakwang, tags: ['vegetarian'] },
-      { name: 'Smoked Fish & Kalo', description: 'Smoked fish in odii sauce with kalo', price: 14000, image: fish, tags: ['fish'] },
+      { name: 'Agira & Odii', description: 'Mashed pigeon peas with groundnut and sesame paste', price: 10000, image: bufukye, tags: ['vegetarian', 'protein'] },
+      { name: 'Boo & Kalo', description: 'Cowpea leaves with groundnut paste and millet bread', price: 9000, image: kalo, tags: ['vegetarian'] },
+      { name: 'Potokono', description: 'Pumpkin leaves cooked with groundnut paste', price: 7000, image: greens, tags: ['vegetarian'] },
+      { name: 'Smoked Fish & Kalo', description: 'Smoked fish in odii sauce with kalo', price: 14000, image: malakwang, tags: ['fish'] },
     ],
   },
   {
@@ -514,7 +538,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'West Nile',
     categories: [{ title: 'Kalo' }, { title: 'Anyoya' }, { title: 'Local Food' }],
     image: kalo,
-    photos: [kalo, matooke, juice],
+    photos: [kalo, katogo, malakwangFish],
     location: { display_address: ['Arua Hill Road', 'Arua, Uganda' ] },
     display_phone: '+256 772 555 121',
     deliveryTime: '25–35 min',
@@ -524,8 +548,8 @@ export const DEMO_BUSINESSES = [
     signature: 'Kalo & Osubi',
     menu: [
       { name: 'Kalo & Osubi', description: 'Cassava kalo with bean leaves and groundnut paste', price: 9000, image: kalo, tags: ['vegetarian', 'traditional'] },
-      { name: 'Anyoya', description: 'Maize and beans breakfast bowl', price: 6000, image: matooke, tags: ['breakfast', 'vegetarian', 'budget'] },
-      { name: 'Kalo & Smoked Fish', description: 'Cassava kalo with smoked Nile fish', price: 13000, image: fish, tags: ['fish'] },
+      { name: 'Anyoya', description: 'Maize and beans breakfast bowl', price: 6000, image: katogo, tags: ['breakfast', 'vegetarian', 'budget'] },
+      { name: 'Kalo & Smoked Fish', description: 'Cassava kalo with smoked Nile fish', price: 13000, image: malakwangFish, tags: ['fish'] },
     ],
   },
   {
@@ -538,8 +562,8 @@ export const DEMO_BUSINESSES = [
     district: 'Moroto',
     subregion: 'Karamoja',
     categories: [{ title: 'Atapa' }, { title: 'Sorghum' }, { title: 'Traditional' }],
-    image: kalo,
-    photos: [kalo, malakwang, matooke],
+    image: atapa,
+    photos: [atapa, muchomo, odii],
     location: { display_address: ['Moroto Town', 'Moroto, Uganda' ] },
     display_phone: '+256 772 555 122',
     deliveryTime: '30–40 min',
@@ -548,9 +572,9 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'traditional', 'vegetarian', 'filling'],
     signature: 'Atapa & Edodo',
     menu: [
-      { name: 'Atapa & Edodo', description: 'Stiff sorghum bread with amaranth greens and groundnut paste', price: 12000, image: kalo, tags: ['traditional', 'vegetarian'] },
-      { name: 'Angodich', description: 'Sorghum bread made with cow ghee', price: 10000, image: kalo, tags: ['vegetarian'] },
-      { name: 'Emuna', description: 'Roasted pounded groundnuts with cow ghee', price: 8000, image: kalo, tags: ['snack', 'vegetarian', 'protein'] },
+      { name: 'Atapa & Edodo', description: 'Stiff sorghum bread with amaranth greens and groundnut paste', price: 12000, image: atapa, tags: ['traditional', 'vegetarian'] },
+      { name: 'Angodich', description: 'Sorghum bread made with cow ghee', price: 10000, image: atapa, tags: ['vegetarian'] },
+      { name: 'Emuna', description: 'Roasted pounded groundnuts with cow ghee', price: 8000, image: odii, tags: ['snack', 'vegetarian', 'protein'] },
       { name: 'Roasted Goat', description: 'Charcoal roasted goat with salt', price: 16000, image: muchomo, tags: ['goat', 'grill'] },
     ],
   },
@@ -567,7 +591,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Ankole',
     categories: [{ title: 'Eshabwe' }, { title: 'Kalo' }, { title: 'Traditional' }],
     image: eshabwe,
-    photos: [eshabwe, kalo, matooke],
+    photos: [eshabwe, kalo, milk],
     location: { display_address: ['Highway Road, Mbarara', 'Mbarara, Uganda' ] },
     display_phone: '+256 772 555 123',
     deliveryTime: '30–40 min',
@@ -579,7 +603,7 @@ export const DEMO_BUSINESSES = [
       { name: 'Eshabwe & Kalo', description: 'Whipped ghee sauce with rock salt and millet bread', price: 14000, image: eshabwe, tags: ['traditional', 'vegetarian'] },
       { name: 'Eshabwe & Steamed Beef', description: 'Ghee sauce with slow steamed Ankole beef', price: 20000, image: eshabwe, tags: ['beef', 'treat'] },
       { name: 'Kalo & Beans', description: 'Millet bread with beans in ghee', price: 10000, image: kalo, tags: ['vegetarian'] },
-      { name: 'Milk', description: 'Fresh Ankole milk', price: 3000, image: juice, tags: ['drink'] },
+      { name: 'Milk', description: 'Fresh Ankole milk', price: 3000, image: milk, tags: ['drink'] },
     ],
   },
   {
@@ -593,7 +617,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Tooro',
     categories: [{ title: 'Firinda' }, { title: 'Matooke' }, { title: 'Traditional' }],
     image: matooke,
-    photos: [matooke, eshabwe, kalo],
+    photos: [matooke, muchomo, matookeGroundnut, kalo],
     location: { display_address: ['Boma Road, Fort Portal', 'Fort Portal, Uganda' ] },
     display_phone: '+256 772 555 124',
     deliveryTime: '25–35 min',
@@ -603,8 +627,8 @@ export const DEMO_BUSINESSES = [
     signature: 'Firinda & Matooke',
     menu: [
       { name: 'Firinda & Matooke', description: 'Mashed beans with ghee, eggplant and pumpkin leaves', price: 12000, image: matooke, tags: ['vegetarian', 'traditional'] },
-      { name: 'Omukaro', description: 'Smoked beef with dried mushrooms and ghee', price: 16000, image: matooke, tags: ['beef'] },
-      { name: 'Ekitobe', description: 'Matooke cooked with meat and vegetables', price: 14000, image: matooke, tags: ['beef', 'filling'] },
+      { name: 'Omukaro', description: 'Smoked beef with dried mushrooms and ghee', price: 16000, image: muchomo, tags: ['beef'] },
+      { name: 'Ekitobe', description: 'Matooke cooked with meat and vegetables', price: 14000, image: matookeGroundnut, tags: ['beef', 'filling'] },
       { name: 'Kalo', description: 'Millet and cassava bread', price: 4000, image: kalo, tags: ['vegetarian'] },
     ],
   },
@@ -619,7 +643,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Rwenzori',
     categories: [{ title: 'Muchomo' }, { title: 'Fish' }, { title: 'Grill' }],
     image: fish,
-    photos: [fish, muchomo, matooke],
+    photos: [fish, muchomo, bufukye],
     location: { display_address: ['Rwenzori Road, Kasese', 'Kasese, Uganda' ] },
     display_phone: '+256 772 555 125',
     deliveryTime: '25–35 min',
@@ -630,7 +654,7 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Grilled Tilapia', description: 'Whole tilapia with matooke and kachumbari', price: 22000, image: fish, tags: ['fish', 'treat'] },
       { name: 'Goat Muchomo', description: 'Charcoal grilled goat with pepper', price: 14000, image: muchomo, tags: ['goat', 'grill'] },
-      { name: 'Obundwe & Beans', description: 'Cassava bread with beans in ghee', price: 9000, image: kalo, tags: ['vegetarian', 'filling'] },
+      { name: 'Obundwe & Beans', description: 'Cassava bread with beans in ghee', price: 9000, image: bufukye, tags: ['vegetarian', 'filling'] },
     ],
   },
   {
@@ -644,7 +668,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Bunyoro',
     categories: [{ title: 'Omukaro' }, { title: 'Matooke' }, { title: 'Traditional' }],
     image: matooke,
-    photos: [matooke, kalo, eshabwe],
+    photos: [matooke, bufukye, greens],
     location: { display_address: ['Main Street, Hoima', 'Hoima, Uganda' ] },
     display_phone: '+256 772 555 126',
     deliveryTime: '25–35 min',
@@ -654,8 +678,8 @@ export const DEMO_BUSINESSES = [
     signature: 'Omukaro & Matooke',
     menu: [
       { name: 'Omukaro & Matooke', description: 'Smoked beef with dried mushrooms and ghee', price: 15000, image: matooke, tags: ['beef', 'traditional'] },
-      { name: 'Firinda', description: 'Mashed beans with ghee and pumpkin leaves', price: 11000, image: matooke, tags: ['vegetarian'] },
-      { name: 'Katunkuma', description: 'Bitter garden egg sauce with groundnut', price: 7000, image: kalo, tags: ['vegetarian'] },
+      { name: 'Firinda', description: 'Mashed beans with ghee and pumpkin leaves', price: 11000, image: bufukye, tags: ['vegetarian'] },
+      { name: 'Katunkuma', description: 'Bitter garden egg sauce with groundnut', price: 7000, image: greens, tags: ['vegetarian'] },
     ],
   },
   {
@@ -668,8 +692,8 @@ export const DEMO_BUSINESSES = [
     district: 'Kabale',
     subregion: 'Kigezi',
     categories: [{ title: 'Emondi' }, { title: 'Kalo' }, { title: 'Local Food' }],
-    image: matooke,
-    photos: [kalo, matooke, eshabwe],
+    image: ugandanMeal,
+    photos: [ugandanMeal, kalo, eshabweDip, obushera],
     location: { display_address: ['Kabale Town Centre', 'Kabale, Uganda' ] },
     display_phone: '+256 772 555 127',
     deliveryTime: '25–35 min',
@@ -678,10 +702,10 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'traditional', 'vegetarian', 'budget'],
     signature: 'Emondi',
     menu: [
-      { name: 'Emondi', description: 'Irish potatoes boiled with greens, beans and carrots', price: 9000, image: matooke, tags: ['vegetarian', 'filling'] },
+      { name: 'Emondi', description: 'Irish potatoes boiled with greens, beans and carrots', price: 9000, image: ugandanMeal, tags: ['vegetarian', 'filling'] },
       { name: 'Kalo & Beans', description: 'Millet bread with beans in ghee', price: 9000, image: kalo, tags: ['vegetarian'] },
-      { name: 'Eshabwe', description: 'Whipped ghee sauce with rock salt', price: 5000, image: eshabwe, tags: ['vegetarian'] },
-      { name: 'Obushera', description: 'Refreshing sorghum drink', price: 3000, image: juice, tags: ['drink'] },
+      { name: 'Eshabwe', description: 'Whipped ghee sauce with rock salt', price: 5000, image: eshabweDip, tags: ['vegetarian'] },
+      { name: 'Obushera', description: 'Refreshing sorghum drink', price: 3000, image: obushera, tags: ['drink'] },
     ],
   },
 ];

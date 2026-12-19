@@ -24,7 +24,18 @@ const OrderSuccessScreen = () => {
     );
   }
 
-  const { orderNumber, items, itemCount, subtotal, deliveryFee, total, earned, customer } = lastOrder;
+  const {
+    orderNumber,
+    items,
+    itemCount,
+    subtotal,
+    deliveryFee,
+    discount,
+    redeemed,
+    total,
+    earned,
+    customer,
+  } = lastOrder;
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -84,6 +95,12 @@ const OrderSuccessScreen = () => {
               <Text style={styles.label}>Delivery</Text>
               <Text style={styles.value}>{deliveryFee === 0 ? 'Free' : formatUGX(deliveryFee)}</Text>
             </View>
+            {redeemed > 0 ? (
+              <View style={styles.row}>
+                <Text style={styles.label}>Rewards ({redeemed} pts)</Text>
+                <Text style={[styles.value, styles.discountValue]}>-{formatUGX(discount)}</Text>
+              </View>
+            ) : null}
             <View style={styles.totalRow}>
               <Text style={styles.totalLabel}>Total paid</Text>
               <Text style={styles.totalValue}>{formatUGX(total)}</Text>
@@ -168,6 +185,7 @@ const styles = StyleSheet.create({
   },
   label: { fontSize: 13, color: colors.soft, fontWeight: '600', flexShrink: 1 },
   value: { fontSize: 13, color: colors.ink, fontWeight: '800', flexShrink: 1, textAlign: 'right' },
+  discountValue: { color: colors.accent },
   totalRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

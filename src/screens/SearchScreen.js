@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -33,10 +33,13 @@ import {
 import { getAiPicks, getCravingExamples, recommendDishes } from '../ai/recommender';
 import { colors, formatUGX } from '../theme';
 
-const HERO_IMAGE = require('../../assets/food/hero.jpg');
-const SERVING_ROLEX = require('../../assets/food/serving-rolex.jpg');
-const SERVING_PLATTER = require('../../assets/food/serving-platter.jpg');
-const HERO_IMAGES = [HERO_IMAGE, SERVING_PLATTER, SERVING_ROLEX];
+const HERO_SPREAD = require('../../assets/food/hero.jpg');
+const HERO_LUWOMBO = require('../../assets/food/luwombo.jpg');
+const HERO_FISH = require('../../assets/food/fish.jpg');
+const HERO_MUCHOMO = require('../../assets/food/muchomo.jpg');
+const HERO_ROLEX = require('../../assets/food/rolex.jpg');
+const HERO_MATOOKE = require('../../assets/food/matooke-groundnut.jpg');
+const HERO_IMAGES = [HERO_SPREAD, HERO_LUWOMBO, HERO_FISH, HERO_MUCHOMO, HERO_ROLEX, HERO_MATOOKE];
 
 const MAX_WIDTH = 1180;
 const PADDING = 24;
@@ -48,11 +51,12 @@ const FEATURES = [
   { icon: 'pricetag-outline', title: 'Real menu prices', sub: 'Pay in UGX, no surprises.' },
 ];
 
-const SearchScreen = () => {
+const SearchScreen = ({ route }) => {
   const navigation = useNavigation();
   const { width } = useWindowDimensions();
   const contentWidth = Math.max(280, Math.min(width, MAX_WIDTH) - PADDING * 2);
   const isDesktop = contentWidth >= 860;
+  const heroHeight = isDesktop ? 620 : 580;
   const dishCols = contentWidth >= 940 ? 4 : contentWidth >= 660 ? 3 : contentWidth >= 420 ? 2 : 1;
   const dishWidth = Math.floor((contentWidth - DISH_GAP * (dishCols - 1)) / dishCols);
 
@@ -65,6 +69,10 @@ const SearchScreen = () => {
   const [aiResults, setAiResults] = useState([]);
   const [showDistricts, setShowDistricts] = useState(false);
   const scrollRef = useRef(null);
+  const containerY = useRef(0);
+  const kitchensY = useRef(0);
+  const dishesY = useRef(0);
+  const pendingSection = useRef(null);
   const { searchApi, results, isLoading, isDemo } = useResults();
 
   const districts = useMemo(
@@ -171,6 +179,84 @@ const SearchScreen = () => {
   };
 
   const areaLabel = district !== 'all' ? district : region !== 'all' ? regionName : 'Uganda';
+  const activeNav =
+    route.params?.section === 'kitchens'
+      ? 'kitchens'
+      : route.params?.section === 'dishes'
+        ? 'dishes'
+        : 'home';
+
+  const scrollToSection = (section) => {
+    if (section === 'top') {
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+      return;
+    }
+    const relY = section === 'kitchens' ? kitchensY.current : dishesY.current;
+    if (relY > 0) {
+      const headerOffset = width < 760 ? 60 : 68;
+      scrollRef.current?.scrollTo({
+        y: Math.max(containerY.current + relY - headerOffset, 0),
+        animated: true,
+      });
+    }
+  };
+
+  const handleKitchensLayout = (event) => {
+    kitchensY.current = event.nativeEvent.layout.y;
+    if (pendingSection.current === 'kitchens') {
+      pendingSection.current = null;
+      requestAnimationFrame(() => scrollToSection('kitchens'));
+    }
+  };
+
+  const handleDishesLayout = (event) => {
+    dishesY.current = event.nativeEvent.layout.y;
+    if (pendingSection.current === 'dishes') {
+      pendingSection.current = null;
+      requestAnimationFrame(() => scrollToSection('dishes'));
+    }
+  };
+
+  useEffect(() => {
+    const section = route.params?.section;
+    if (!section) return undefined;
+    if (section === 'top') {
+      scrollToSection('top');
+      return undefined;
+    }
+    if (section === 'dishes') {
+      setCategory('All');
+      setTerm('');
+      searchApi('');
+      setCravingQuery('');
+      setAiResults([]);
+    }
+    pendingSection.current = section;
+    const timer = setTimeout(() => {
+      const relY = section === 'kitchens' ? kitchensY.current : dishesY.current;
+      if (relY > 0 && containerY.current > 0) {
+        pendingSection.current = null;
+        scrollToSection(section);
+      }
+    }, section === 'dishes' ? 360 : 240);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route.params?.section, route.params?.t, searchApi]);
+
+  useEffect(() => {
+    const section = pendingSection.current;
+    if (!section || isLoading) return undefined;
+    const timer = setTimeout(() => {
+      if (pendingSection.current !== section) return;
+      const relY = section === 'kitchens' ? kitchensY.current : dishesY.current;
+      if (relY > 0 && containerY.current > 0) {
+        pendingSection.current = null;
+        scrollToSection(section);
+      }
+    }, 160);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoading, showTrending, filteredResults.length, trending.length, route.params?.t]);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -182,14 +268,20 @@ const SearchScreen = () => {
         showsVerticalScrollIndicator={false}
         stickyHeaderIndices={[0]}
       >
-        <WebHeader active="home" />
+        <WebHeader active={activeNav} />
 
         {/* Hero */}
         <View style={styles.heroSection}>
-          <View style={styles.container}>
-            <View style={[styles.heroRow, isDesktop && styles.heroRowDesktop]}>
-              <View style={styles.heroCopy}>
+          <HeroReel
+            images={HERO_IMAGES}
+            interval={4200}
+            style={[styles.heroReel, { height: heroHeight }]}
+          >
+            <View style={styles.heroTint} />
+            <View style={[styles.heroInner, isDesktop && styles.heroInnerDesktop]}>
+              <View style={styles.container}>
                 <View style={styles.kickerPill}>
+                  <Ionicons name="ribbon" style={styles.kickerIcon} />
                   <Text style={styles.kickerText}>THE PEARL OF AFRICAN DISHES</Text>
                 </View>
                 <Text style={[styles.heroTitle, isDesktop && styles.heroTitleDesktop]}>
@@ -208,35 +300,53 @@ const SearchScreen = () => {
                 </View>
                 <View style={styles.heroActions}>
                   <PressableScale
-                    style={styles.primaryBtn}
+                    style={styles.heroPrimaryBtn}
                     onPress={openDistrictSheet}
                     accessibilityRole="button"
                     accessibilityLabel="Explore all districts in Uganda"
                   >
-                    <Text style={styles.primaryBtnText}>Explore all districts</Text>
-                    <Ionicons name="arrow-forward" style={styles.primaryBtnIcon} />
+                    <Text style={styles.heroPrimaryBtnText}>Explore all districts</Text>
+                    <Ionicons name="arrow-forward" style={styles.heroPrimaryBtnIcon} />
                   </PressableScale>
-                  <Text style={styles.heroMeta}>
-                    {DEMO_BUSINESSES.length} kitchens · {new Set(DEMO_BUSINESSES.map((i) => i.district)).size} districts
-                  </Text>
+                  <PressableScale
+                    style={styles.heroSecondaryBtn}
+                    onPress={() => scrollToSection('kitchens')}
+                    accessibilityRole="button"
+                    accessibilityLabel="Browse kitchens"
+                  >
+                    <Ionicons name="restaurant-outline" style={styles.heroSecondaryBtnIcon} />
+                    <Text style={styles.heroSecondaryBtnText}>Browse kitchens</Text>
+                  </PressableScale>
+                </View>
+                <View style={styles.heroStatsRow}>
+                  <View style={styles.heroStat}>
+                    <Text style={styles.heroStatValue}>{DEMO_BUSINESSES.length}</Text>
+                    <Text style={styles.heroStatLabel}>local kitchens</Text>
+                  </View>
+                  <View style={styles.heroStatDivider} />
+                  <View style={styles.heroStat}>
+                    <Text style={styles.heroStatValue}>
+                      {new Set(DEMO_BUSINESSES.map((i) => i.district)).size}
+                    </Text>
+                    <Text style={styles.heroStatLabel}>districts</Text>
+                  </View>
+                  <View style={styles.heroStatDivider} />
+                  <View style={styles.heroStat}>
+                    <Text style={styles.heroStatValue}>4.6+</Text>
+                    <Text style={styles.heroStatLabel}>top rated</Text>
+                  </View>
                 </View>
               </View>
-
-              <View style={[styles.heroMedia, isDesktop && styles.heroMediaDesktop]}>
-                <HeroReel images={HERO_IMAGES} style={styles.hero}>
-                  <View style={styles.heroOverlay}>
-                    <View style={styles.heroBadge}>
-                      <Ionicons name="star" style={styles.heroBadgeStar} />
-                      <Text style={styles.heroBadgeText}>Top rated local food · 4.6+</Text>
-                    </View>
-                  </View>
-                </HeroReel>
-              </View>
             </View>
-          </View>
+          </HeroReel>
         </View>
 
-        <View style={styles.container}>
+        <View
+          style={styles.container}
+          onLayout={(event) => {
+            containerY.current = event.nativeEvent.layout.y;
+          }}
+        >
           {/* Feature strip */}
           <Reveal delay={130}>
             <View style={styles.featureStrip}>
@@ -500,8 +610,9 @@ const SearchScreen = () => {
           ) : (
             <>
               {showTrending && trending.length > 0 && (
-                <Reveal delay={250}>
-                  <View style={styles.trendingSection}>
+                <View onLayout={handleDishesLayout}>
+                  <Reveal delay={250}>
+                    <View style={styles.trendingSection}>
                     <View style={styles.sectionHeaderRow}>
                       <View>
                         <Text style={styles.sectionTitle}>Dishes people love</Text>
@@ -534,19 +645,22 @@ const SearchScreen = () => {
                         </Reveal>
                       ))}
                     </View>
-                  </View>
-                </Reveal>
+                    </View>
+                  </Reveal>
+                </View>
               )}
 
-              <ResultsList
-                title={
-                  category === 'All'
-                    ? `Top-rated kitchens in ${areaLabel}`
-                    : `${category} in ${areaLabel}`
-                }
-                subtitle={`${filteredResults.length} kitchens · 4.6+ rated`}
-                results={filteredResults}
-              />
+              <View onLayout={handleKitchensLayout}>
+                <ResultsList
+                  title={
+                    category === 'All'
+                      ? `Top-rated kitchens in ${areaLabel}`
+                      : `${category} in ${areaLabel}`
+                  }
+                  subtitle={`${filteredResults.length} kitchens · 4.6+ rated`}
+                  results={filteredResults}
+                />
+              </View>
             </>
           )}
 
@@ -655,130 +769,149 @@ const styles = StyleSheet.create({
   /* Hero */
   heroSection: {
     width: '100%',
-    backgroundColor: colors.cream,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.line,
+    backgroundColor: colors.ink,
   },
-  heroRow: {
-    paddingVertical: 36,
-    gap: 28,
-  },
-  heroRowDesktop: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 56,
-    gap: 48,
-  },
-  heroCopy: {
-    flex: 1,
-  },
-  heroMedia: {
+  heroReel: {
     width: '100%',
   },
-  heroMediaDesktop: {
-    width: 500,
-    flexShrink: 0,
+  heroTint: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(6, 24, 14, 0.52)',
+  },
+  heroInner: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingVertical: 28,
+  },
+  heroInnerDesktop: {
+    paddingVertical: 64,
   },
   kickerPill: {
     alignSelf: 'flex-start',
-    backgroundColor: colors.accentSoft,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.28)',
     borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    marginBottom: 14,
+    paddingHorizontal: 13,
+    paddingVertical: 7,
+    marginBottom: 16,
+  },
+  kickerIcon: {
+    fontSize: 12,
+    color: '#ffd166',
   },
   kickerText: {
     fontSize: 10,
     fontWeight: '900',
-    letterSpacing: 1,
-    color: colors.accentDark,
+    letterSpacing: 1.1,
+    color: '#ffffff',
   },
   heroTitle: {
-    fontSize: 40,
+    fontSize: 42,
     fontWeight: '900',
-    color: colors.ink,
+    color: '#ffffff',
     letterSpacing: -1.6,
-    lineHeight: 42,
-    marginBottom: 14,
+    lineHeight: 45,
+    marginBottom: 12,
+    maxWidth: 760,
+    textShadowColor: 'rgba(0,0,0,0.45)',
+    textShadowOffset: { width: 0, height: 3 },
+    textShadowRadius: 14,
   },
   heroTitleDesktop: {
-    fontSize: 62,
-    lineHeight: 62,
-    letterSpacing: -2.4,
+    fontSize: 76,
+    lineHeight: 76,
+    letterSpacing: -2.8,
   },
   heroSub: {
     fontSize: 16,
-    color: colors.soft,
+    color: 'rgba(255,255,255,0.9)',
     lineHeight: 24,
     fontWeight: '500',
-    maxWidth: 560,
+    maxWidth: 620,
+    textShadowColor: 'rgba(0,0,0,0.35)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 8,
   },
   searchWrap: {
     marginTop: 22,
-    maxWidth: 560,
+    maxWidth: 580,
   },
   heroActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 16,
+    marginTop: 18,
     gap: 12,
     flexWrap: 'wrap',
   },
-  primaryBtn: {
+  heroPrimaryBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.ink,
+    backgroundColor: '#ffffff',
     borderRadius: 999,
     paddingHorizontal: 20,
     paddingVertical: 13,
   },
-  primaryBtnText: {
-    color: '#fff',
+  heroPrimaryBtnText: {
+    color: colors.ink,
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: '900',
   },
-  primaryBtnIcon: {
-    color: '#fff',
+  heroPrimaryBtnIcon: {
+    color: colors.ink,
     fontSize: 15,
     marginLeft: 7,
   },
-  heroMeta: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: colors.muted,
-  },
-  hero: {
-    width: '100%',
-    height: 300,
-    borderRadius: 26,
-    overflow: 'hidden',
-    justifyContent: 'flex-end',
-    backgroundColor: colors.ink,
-  },
-  heroOverlay: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    padding: 16,
-    backgroundColor: 'rgba(0, 0, 0, 0.18)',
-  },
-  heroBadge: {
-    alignSelf: 'flex-start',
+  heroSecondaryBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.96)',
+    gap: 7,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.65)',
     borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    backgroundColor: 'rgba(0,0,0,0.18)',
   },
-  heroBadgeStar: {
-    fontSize: 12,
-    color: colors.star,
-    marginRight: 5,
+  heroSecondaryBtnIcon: {
+    color: '#ffffff',
+    fontSize: 16,
   },
-  heroBadgeText: {
+  heroSecondaryBtnText: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: '900',
+  },
+  heroStatsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 16,
+    marginTop: 26,
+  },
+  heroStat: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 6,
+  },
+  heroStatValue: {
+    fontSize: 20,
+    fontWeight: '900',
+    color: '#ffffff',
+    letterSpacing: -0.5,
+  },
+  heroStatLabel: {
     fontSize: 12,
-    fontWeight: '800',
-    color: colors.ink,
+    fontWeight: '700',
+    color: 'rgba(255,255,255,0.78)',
+  },
+  heroStatDivider: {
+    width: 1,
+    height: 18,
+    backgroundColor: 'rgba(255,255,255,0.3)',
   },
   /* Feature strip */
   featureStrip: {

@@ -45,14 +45,15 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   titleStyle: {
-    fontSize: 20,
-    fontWeight: '800',
+    fontSize: 22,
+    fontWeight: '900',
     color: colors.ink,
-    letterSpacing: -0.4,
+    letterSpacing: -0.6,
   },
   countStyle: {
     fontSize: 12,
     color: colors.muted,
+    fontWeight: '600',
   },
 });
 

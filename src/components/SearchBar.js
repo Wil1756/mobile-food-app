@@ -19,7 +19,7 @@ const SearchBar = ({ term, onTermChange, onTermSubmit }) => {
         returnKeyType="search"
         clearButtonMode="while-editing"
       />
-      {term.length > 0 && (
+      {term.length > 0 ? (
         <Pressable
           onPress={() => {
             onTermChange('');
@@ -30,6 +30,15 @@ const SearchBar = ({ term, onTermChange, onTermSubmit }) => {
         >
           <Ionicons name="close-circle" style={styles.clearIcon} />
         </Pressable>
+      ) : (
+        <Pressable
+          style={styles.goButton}
+          onPress={onTermSubmit}
+          accessibilityRole="button"
+          accessibilityLabel="Search"
+        >
+          <Ionicons name="arrow-forward" style={styles.goIcon} />
+        </Pressable>
       )}
     </View>
   );
@@ -38,18 +47,18 @@ const SearchBar = ({ term, onTermChange, onTermSubmit }) => {
 const styles = StyleSheet.create({
   backgroundStyle: {
     backgroundColor: colors.surface,
-    height: 52,
-    borderRadius: 26,
-    marginHorizontal: 20,
+    height: 56,
+    borderRadius: 28,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    borderWidth: 1,
-    borderColor: colors.line,
+    paddingLeft: 18,
+    paddingRight: 6,
+    borderWidth: 1.5,
+    borderColor: colors.ink,
     shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.1,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 8 },
     elevation: 3,
   },
   inputStyle: {
@@ -57,18 +66,31 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: colors.ink,
     paddingVertical: 0,
+    fontWeight: '600',
   },
   iconStyle: {
-    fontSize: 19,
-    color: colors.accent,
-    marginRight: 9,
+    fontSize: 20,
+    color: colors.ink,
+    marginRight: 10,
   },
   clearButton: {
-    padding: 4,
+    padding: 8,
   },
   clearIcon: {
-    fontSize: 18,
+    fontSize: 20,
     color: colors.muted,
+  },
+  goButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  goIcon: {
+    fontSize: 19,
+    color: '#ffffff',
   },
 });
 

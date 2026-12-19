@@ -10,10 +10,11 @@ const ResultDetail = ({ result }) => {
 
   return (
     <View style={styles.card}>
-      <View>
+      <View style={styles.imageWrap}>
         <Image
           style={styles.imageStyle}
           source={imageSource}
+          resizeMode="cover"
           accessibilityLabel={`${result.name} photo`}
         />
         {result.deliveryTime ? (
@@ -34,7 +35,9 @@ const ResultDetail = ({ result }) => {
           <Text style={styles.nameStyle} numberOfLines={1}>
             {result.name}
           </Text>
-          <Ionicons name="chevron-forward" style={styles.chevron} />
+          <View style={styles.chevronWrap}>
+            <Ionicons name="arrow-forward" style={styles.chevron} />
+          </View>
         </View>
 
         <View style={styles.metaRow}>
@@ -62,11 +65,9 @@ const ResultDetail = ({ result }) => {
 
         {result.deliveryFee ? (
           <View style={styles.deliveryRow}>
-            <Text style={styles.deliveryText}>
-              Delivery {formatUGX(result.deliveryFee)}
-            </Text>
+            <Text style={styles.deliveryText}>Delivery {formatUGX(result.deliveryFee)}</Text>
             <Text style={styles.deliveryDot}>·</Text>
-            <Text style={styles.deliveryText}>Kampala</Text>
+            <Text style={styles.deliveryText}>{result.district || 'Uganda'}</Text>
           </View>
         ) : null}
       </View>
@@ -77,30 +78,35 @@ const ResultDetail = ({ result }) => {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 18,
+    borderRadius: 22,
     marginHorizontal: 20,
     marginBottom: 16,
     borderWidth: 1,
     borderColor: colors.line,
     overflow: 'hidden',
     shadowColor: '#000',
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.07,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
     elevation: 2,
+  },
+  imageWrap: {
+    padding: 8,
+    paddingBottom: 0,
   },
   imageStyle: {
     width: '100%',
-    height: 165,
+    height: 175,
+    borderRadius: 16,
     backgroundColor: colors.surfaceMuted,
   },
   timeBadge: {
     position: 'absolute',
-    left: 12,
-    bottom: 12,
+    left: 18,
+    bottom: 10,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surface,
+    backgroundColor: 'rgba(255,255,255,0.96)',
     borderRadius: 999,
     paddingHorizontal: 10,
     paddingVertical: 5,
@@ -117,13 +123,13 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '800',
     color: colors.ink,
   },
   tagBadge: {
     position: 'absolute',
-    left: 12,
-    top: 12,
+    right: 18,
+    top: 18,
     backgroundColor: colors.accent,
     borderRadius: 999,
     paddingHorizontal: 10,
@@ -131,34 +137,42 @@ const styles = StyleSheet.create({
   },
   tagText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '800',
     color: '#fff',
   },
   body: {
-    padding: 14,
+    padding: 16,
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 5,
+    marginBottom: 6,
   },
   nameStyle: {
     fontWeight: '800',
-    fontSize: 17,
+    fontSize: 18,
     color: colors.ink,
-    letterSpacing: -0.3,
+    letterSpacing: -0.4,
     flex: 1,
   },
+  chevronWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: colors.accentSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 8,
+  },
   chevron: {
-    fontSize: 18,
-    color: colors.muted,
-    marginLeft: 6,
+    fontSize: 15,
+    color: colors.accentDark,
   },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 3,
+    marginBottom: 4,
   },
   starIcon: {
     fontSize: 13,
@@ -167,26 +181,27 @@ const styles = StyleSheet.create({
   },
   ratingText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '800',
     color: colors.ink,
     marginRight: 5,
   },
   metaText: {
     fontSize: 13,
     color: colors.soft,
+    fontWeight: '600',
   },
   categoryText: {
     fontSize: 13,
     color: colors.soft,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   addressRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 6,
+    marginBottom: 10,
   },
   addressIcon: {
-    fontSize: 14,
+    fontSize: 15,
     color: colors.muted,
     marginRight: 4,
   },
@@ -194,18 +209,19 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.muted,
     flex: 1,
+    fontWeight: '600',
   },
   deliveryRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 8,
+    paddingTop: 10,
     borderTopWidth: 1,
     borderTopColor: colors.line,
   },
   deliveryText: {
     fontSize: 12,
-    fontWeight: '600',
-    color: colors.success,
+    fontWeight: '800',
+    color: colors.accent,
   },
   deliveryDot: {
     fontSize: 12,

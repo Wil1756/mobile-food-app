@@ -655,7 +655,7 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Omukaro & Matooke', description: 'Smoked beef with dried mushrooms and ghee', price: 15000, image: matooke, tags: ['beef', 'traditional'] },
       { name: 'Firinda', description: 'Mashed beans with ghee and pumpkin leaves', price: 11000, image: matooke, tags: ['vegetarian'] },
-      { name: 'Katunkuma', description: 'Bitter garden egg sauce with groundnut', price: 7000, image: matooke, tags: ['vegetarian'] },
+      { name: 'Katunkuma', description: 'Bitter garden egg sauce with groundnut', price: 7000, image: kalo, tags: ['vegetarian'] },
     ],
   },
   {
@@ -668,7 +668,7 @@ export const DEMO_BUSINESSES = [
     district: 'Kabale',
     subregion: 'Kigezi',
     categories: [{ title: 'Emondi' }, { title: 'Kalo' }, { title: 'Local Food' }],
-    image: kalo,
+    image: matooke,
     photos: [kalo, matooke, eshabwe],
     location: { display_address: ['Kabale Town Centre', 'Kabale, Uganda' ] },
     display_phone: '+256 772 555 127',
@@ -678,7 +678,7 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'traditional', 'vegetarian', 'budget'],
     signature: 'Emondi',
     menu: [
-      { name: 'Emondi', description: 'Irish potatoes boiled with greens, beans and carrots', price: 9000, image: kalo, tags: ['vegetarian', 'filling'] },
+      { name: 'Emondi', description: 'Irish potatoes boiled with greens, beans and carrots', price: 9000, image: matooke, tags: ['vegetarian', 'filling'] },
       { name: 'Kalo & Beans', description: 'Millet bread with beans in ghee', price: 9000, image: kalo, tags: ['vegetarian'] },
       { name: 'Eshabwe', description: 'Whipped ghee sauce with rock salt', price: 5000, image: eshabwe, tags: ['vegetarian'] },
       { name: 'Obushera', description: 'Refreshing sorghum drink', price: 3000, image: juice, tags: ['drink'] },

@@ -71,10 +71,16 @@ export function CartProvider({ children }) {
   }, [items]);
 
   const placeOrder = useCallback(
-    ({ name, phone, address, mode }) => {
-      const { subtotal, deliveryFee, total, itemCount } = totals;
+    ({ name, phone, address, mode, redeemPoints = 0 }) => {
+      const { subtotal, deliveryFee, itemCount } = totals;
       const delivery = mode === 'pickup' ? 0 : deliveryFee;
-      const grandTotal = subtotal + delivery;
+      const beforeDiscount = subtotal + delivery;
+      const redeem = Math.max(
+        0,
+        Math.min(points, redeemPoints, Math.floor(beforeDiscount / POINT_VALUE_UGX))
+      );
+      const discount = redeem * POINT_VALUE_UGX;
+      const grandTotal = beforeDiscount - discount;
       const earned = Math.floor(grandTotal / 1000);
       const orderNumber = `NJ-${Math.floor(100000 + Math.random() * 900000)}`;
       const order = {
@@ -83,17 +89,19 @@ export function CartProvider({ children }) {
         itemCount,
         subtotal,
         deliveryFee: delivery,
+        discount,
+        redeemed: redeem,
         total: grandTotal,
         earned,
         customer: { name, phone, address, mode },
         placedAt: new Date().toISOString(),
       };
-      setPoints((prev) => prev + earned);
+      setPoints((prev) => prev - redeem + earned);
       setLastOrder(order);
       setItems([]);
       return order;
     },
-    [totals, items]
+    [totals, items, points]
   );
 
   const value = useMemo(

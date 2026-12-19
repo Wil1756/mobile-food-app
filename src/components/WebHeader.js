@@ -9,30 +9,78 @@ const WebHeader = ({ active = 'home' }) => {
   const navigation = useNavigation();
   const { totals, points } = useCart();
   const { width } = useWindowDimensions();
-  const compact = width < 720;
+  const compact = width < 760;
 
-  const go = (screen) => {
-    if (screen === 'Search') navigation.navigate('Search');
+  const go = (screen, params) => {
+    if (screen === 'Search') navigation.navigate('Search', { ...params, t: Date.now() });
     else navigation.navigate(screen);
   };
 
+  const home = () => go('Search', { section: 'top' });
+  const kitchens = () => go('Search', { section: 'kitchens' });
+  const dishes = () => go('Search', { section: 'dishes' });
+  const rewards = () => navigation.navigate('Rewards');
+  const cart = () => navigation.navigate('Cart');
+
+  const cartAccessibility = `Open cart, ${totals.itemCount} items`;
+
   return (
     <View style={styles.wrap}>
-      <View style={styles.bar}>
-        <Pressable style={styles.brandWrap} onPress={() => go('Search')} accessibilityLabel="Njala home">
+      <View style={[styles.bar, compact && styles.barCompact]}>
+        <Pressable
+          style={styles.brandWrap}
+          onPress={home}
+          accessibilityRole="button"
+          accessibilityLabel="Njala home"
+        >
           <Text style={styles.brand}>Njala</Text>
-          {!compact ? <Text style={styles.tagline}>Uganda&apos;s local kitchens</Text> : null}
+          {!compact ? <Text style={styles.tagline}>Pearl of African dishes</Text> : null}
         </Pressable>
 
         {compact ? (
           <View style={styles.nav}>
+            {[
+              { id: 'home', icon: active === 'home' ? 'home' : 'home-outline', label: 'Home', onPress: home },
+              {
+                id: 'kitchens',
+                icon: active === 'kitchens' ? 'fast-food' : 'fast-food-outline',
+                label: 'Kitchens',
+                onPress: kitchens,
+              },
+              {
+                id: 'dishes',
+                icon: active === 'dishes' ? 'restaurant' : 'restaurant-outline',
+                label: 'Dishes',
+                onPress: dishes,
+              },
+              {
+                id: 'rewards',
+                icon: active === 'rewards' ? 'gift' : 'gift-outline',
+                label: `Rewards, ${points} points`,
+                onPress: rewards,
+              },
+            ].map((item) => (
+              <Pressable
+                key={item.id}
+                style={[styles.iconBtn, active === item.id && styles.iconBtnActive]}
+                onPress={item.onPress}
+                accessibilityRole="button"
+                accessibilityLabel={item.label}
+                accessibilityState={{ selected: active === item.id }}
+              >
+                <Ionicons
+                  name={item.icon}
+                  style={[styles.iconGlyph, active === item.id && styles.iconGlyphActive]}
+                />
+              </Pressable>
+            ))}
             <Pressable
-              style={styles.iconBtn}
-              onPress={() => go('Cart')}
+              style={[styles.iconBtn, styles.iconBtnCart, active === 'cart' && styles.iconBtnCartActive]}
+              onPress={cart}
               accessibilityRole="button"
-              accessibilityLabel={`Open cart, ${totals.itemCount} items`}
+              accessibilityLabel={cartAccessibility}
             >
-              <Ionicons name="bag-outline" style={styles.iconGlyph} />
+              <Ionicons name="cart-outline" style={[styles.iconGlyph, styles.iconGlyphCart]} />
               {totals.itemCount > 0 ? (
                 <View style={styles.badge}>
                   <Text style={styles.badgeText}>{totals.itemCount}</Text>
@@ -44,8 +92,9 @@ const WebHeader = ({ active = 'home' }) => {
           <View style={styles.nav}>
             <Pressable
               style={[styles.navLink, active === 'home' && styles.navLinkActive]}
-              onPress={() => go('Search')}
+              onPress={home}
               accessibilityRole="button"
+              accessibilityState={{ selected: active === 'home' }}
             >
               <Text style={[styles.navLinkText, active === 'home' && styles.navLinkTextActive]}>
                 Home
@@ -53,24 +102,47 @@ const WebHeader = ({ active = 'home' }) => {
             </Pressable>
             <Pressable
               style={[styles.navLink, active === 'kitchens' && styles.navLinkActive]}
-              onPress={() => go('Search')}
+              onPress={kitchens}
               accessibilityRole="button"
+              accessibilityState={{ selected: active === 'kitchens' }}
             >
               <Text style={[styles.navLinkText, active === 'kitchens' && styles.navLinkTextActive]}>
                 Kitchens
               </Text>
             </Pressable>
-            <View style={styles.pointsPill}>
-              <Ionicons name="gift-outline" style={styles.pointsIcon} />
-              <Text style={styles.pointsText}>{points} pts</Text>
-            </View>
+            <Pressable
+              style={[styles.navLink, active === 'dishes' && styles.navLinkActive]}
+              onPress={dishes}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active === 'dishes' }}
+            >
+              <Text style={[styles.navLinkText, active === 'dishes' && styles.navLinkTextActive]}>
+                Dishes
+              </Text>
+            </Pressable>
+            <Pressable
+              style={[styles.pointsPill, active === 'rewards' && styles.pointsPillActive]}
+              onPress={rewards}
+              accessibilityRole="button"
+              accessibilityLabel={`Open rewards, ${points} points`}
+              accessibilityState={{ selected: active === 'rewards' }}
+            >
+              <Ionicons
+                name="gift-outline"
+                style={[styles.pointsIcon, active === 'rewards' && styles.pointsIconActive]}
+              />
+              <Text style={[styles.pointsText, active === 'rewards' && styles.pointsTextActive]}>
+                {points} pts
+              </Text>
+            </Pressable>
             <Pressable
               style={[styles.cartBtn, active === 'cart' && styles.cartBtnActive]}
-              onPress={() => go('Cart')}
+              onPress={cart}
               accessibilityRole="button"
-              accessibilityLabel={`Open cart, ${totals.itemCount} items`}
+              accessibilityLabel={cartAccessibility}
+              accessibilityState={{ selected: active === 'cart' }}
             >
-              <Ionicons name="bag-outline" style={styles.cartBtnIcon} />
+              <Ionicons name="cart-outline" style={styles.cartBtnIcon} />
               <Text style={styles.cartBtnText}>Cart</Text>
               {totals.itemCount > 0 ? (
                 <View style={styles.badge}>
@@ -91,6 +163,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderBottomWidth: 1,
     borderBottomColor: colors.line,
+    zIndex: 20,
   },
   bar: {
     width: '100%',
@@ -103,10 +176,16 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 16,
   },
+  barCompact: {
+    paddingHorizontal: 12,
+    gap: 8,
+    minHeight: 60,
+  },
   brandWrap: {
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: 10,
+    flexShrink: 0,
   },
   brand: {
     fontSize: 26,
@@ -122,7 +201,7 @@ const styles = StyleSheet.create({
   nav: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
   navLink: {
     paddingHorizontal: 14,
@@ -149,14 +228,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
+  pointsPillActive: {
+    backgroundColor: colors.accent,
+  },
   pointsIcon: {
     fontSize: 14,
     color: colors.accent,
+  },
+  pointsIconActive: {
+    color: '#fff',
   },
   pointsText: {
     fontSize: 12,
     fontWeight: '900',
     color: colors.accentDark,
+  },
+  pointsTextActive: {
+    color: '#fff',
   },
   cartBtn: {
     flexDirection: 'row',
@@ -180,16 +268,34 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   iconBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     backgroundColor: colors.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  iconBtnActive: {
+    backgroundColor: colors.ink,
+  },
   iconGlyph: {
-    fontSize: 20,
+    fontSize: 17,
     color: colors.ink,
+  },
+  iconGlyphActive: {
+    color: '#fff',
+  },
+  iconBtnCart: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: colors.ink,
+  },
+  iconBtnCartActive: {
+    backgroundColor: colors.accent,
+  },
+  iconGlyphCart: {
+    color: '#fff',
   },
   badge: {
     position: 'absolute',

@@ -43,7 +43,13 @@ const CartScreen = () => {
     if (!phone.trim()) return setError('Enter your phone number.');
     if (mode === 'delivery' && !address.trim()) return setError('Enter your delivery address.');
     setError('');
-    placeOrder({ name: name.trim(), phone: phone.trim(), address: address.trim(), mode });
+    placeOrder({
+      name: name.trim(),
+      phone: phone.trim(),
+      address: address.trim(),
+      mode,
+      redeemPoints: redeemable,
+    });
     navigation.replace('OrderSuccess');
   };
 
@@ -70,7 +76,7 @@ const CartScreen = () => {
 
           {items.length === 0 ? (
             <View style={styles.emptyWrap}>
-              <Ionicons name="bag-outline" style={styles.emptyIcon} />
+              <Ionicons name="basket-outline" style={styles.emptyIcon} />
               <Text style={styles.emptyTitle}>Your cart is empty</Text>
               <Text style={styles.emptyText}>Add dishes from any kitchen to start an order.</Text>
               <Pressable
@@ -120,7 +126,7 @@ const CartScreen = () => {
                 <View style={styles.modeRow}>
                   {[
                     { id: 'delivery', label: 'Delivery', icon: 'bicycle-outline' },
-                    { id: 'pickup', label: 'Pickup', icon: 'storefront-outline' },
+                    { id: 'pickup', label: 'Pickup', icon: 'cafe-outline' },
                   ].map((opt) => {
                     const active = mode === opt.id;
                     return (
@@ -172,7 +178,9 @@ const CartScreen = () => {
                 <View style={styles.summary}>
                   <Text style={styles.summaryTitle}>Order summary</Text>
                   <View style={styles.sumRow}>
-                    <Text style={styles.sumLabel}>Subtotal ({totals.itemCount} items)</Text>
+                    <Text style={styles.sumLabel}>
+                      Subtotal ({totals.itemCount} {totals.itemCount === 1 ? 'item' : 'items'})
+                    </Text>
                     <Text style={styles.sumValue}>{formatUGX(totals.subtotal)}</Text>
                   </View>
                   <View style={styles.sumRow}>

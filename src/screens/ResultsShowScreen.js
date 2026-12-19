@@ -9,21 +9,29 @@ import {
   Pressable,
   Linking,
   SafeAreaView,
-  Platform,
+  useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import yelp, { hasYelpKey } from '../api/yelp';
 import { findDemoBusiness } from '../data/restaurants';
 import { describeKitchen } from '../ai/recommender';
+import { useCart } from '../context/CartContext';
 import Reveal from '../components/Reveal';
 import PressableScale from '../components/PressableScale';
+import WebHeader from '../components/WebHeader';
 import { colors, formatUGX } from '../theme';
+
+const MAX_WIDTH = 1180;
+const PADDING = 24;
 
 const resolveImage = (photo) => (typeof photo === 'string' ? { uri: photo } : photo);
 
 const ResultsShowScreen = ({ route }) => {
   const navigation = useNavigation();
+  const { addItem, setQty, countFor, totals } = useCart();
+  const { width } = useWindowDimensions();
+  const isDesktop = width >= 900;
   const { id, business } = route.params || {};
   const [result, setResult] = useState(business || null);
   const [isLoading, setIsLoading] = useState(!business);
@@ -67,9 +75,8 @@ const ResultsShowScreen = ({ route }) => {
     if (own.length > 0) {
       const seen = new Set();
       return own.filter((img) => {
-        const key = typeof img === 'string' ? img : img;
-        if (seen.has(key)) return false;
-        seen.add(key);
+        if (seen.has(img)) return false;
+        seen.add(img);
         return true;
       });
     }
@@ -79,19 +86,25 @@ const ResultsShowScreen = ({ route }) => {
   if (isLoading) {
     return (
       <SafeAreaView style={styles.centerBox}>
-        <ActivityIndicator size="large" color={colors.accent} />
+        <WebHeader active="kitchens" />
+        <View style={styles.centerInner}>
+          <ActivityIndicator size="large" color={colors.accent} />
+        </View>
       </SafeAreaView>
     );
   }
 
   if (error || !result) {
     return (
-      <SafeAreaView style={styles.centerBox}>
-        <Ionicons name="alert-circle-outline" style={styles.errorIcon} />
-        <Text style={styles.errorText}>{error || 'Kitchen not found.'}</Text>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
-          <Text style={styles.backButtonText}>Back to kitchens</Text>
-        </Pressable>
+      <SafeAreaView style={styles.safeArea}>
+        <WebHeader active="kitchens" />
+        <View style={styles.errorBox}>
+          <Ionicons name="alert-circle-outline" style={styles.errorIcon} />
+          <Text style={styles.errorText}>{error || 'Kitchen not found.'}</Text>
+          <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
+            <Text style={styles.backButtonText}>Back to kitchens</Text>
+          </Pressable>
+        </View>
       </SafeAreaView>
     );
   }
@@ -102,12 +115,14 @@ const ResultsShowScreen = ({ route }) => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.webFrame}>
-        <ScrollView
-          style={styles.scroll}
-          contentContainerStyle={styles.content}
-          showsVerticalScrollIndicator={false}
-        >
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <WebHeader active="kitchens" />
+
+        <View style={styles.container}>
           <Reveal>
             <View style={styles.heroWrap}>
               <Image
@@ -134,7 +149,7 @@ const ResultsShowScreen = ({ route }) => {
           </Reveal>
 
           <Reveal delay={90}>
-            <View style={styles.body}>
+            <View style={styles.head}>
               <Text style={styles.name}>{result.name}</Text>
 
               <View style={styles.ratingRow}>
@@ -158,121 +173,176 @@ const ResultsShowScreen = ({ route }) => {
                   </View>
                 </View>
               ) : null}
+            </View>
 
-              {result.menu && result.menu.length > 0 ? (
-                <View style={styles.aiBox}>
-                  <View style={styles.aiBoxHeader}>
-                    <Ionicons name="flash" style={styles.aiBoxIcon} />
-                    <Text style={styles.aiBoxTitle}>AI kitchen profile</Text>
-                  </View>
-                  <Text style={styles.aiBoxText}>{describeKitchen(result)}</Text>
-                </View>
-              ) : null}
-
-              {result.tags && result.tags.length > 0 ? (
-                <View style={styles.tagsRow}>
-                  {result.tags.map((tag) => (
-                    <View key={tag} style={styles.tag}>
-                      <Text style={styles.tagText}>{tag}</Text>
+            <View style={[styles.layout, isDesktop && styles.layoutDesktop]}>
+              <View style={[styles.sideCol, isDesktop && styles.sideColDesktop]}>
+                {result.menu && result.menu.length > 0 ? (
+                  <View style={styles.aiBox}>
+                    <View style={styles.aiBoxHeader}>
+                      <Ionicons name="flash" style={styles.aiBoxIcon} />
+                      <Text style={styles.aiBoxTitle}>AI kitchen profile</Text>
                     </View>
-                  ))}
-                </View>
-              ) : null}
-
-              <View style={styles.infoCard}>
-                {address ? (
-                  <View style={styles.infoRow}>
-                    <Ionicons name="location-outline" style={styles.infoIcon} />
-                    <Text style={styles.infoText}>{address}</Text>
+                    <Text style={styles.aiBoxText}>{describeKitchen(result)}</Text>
                   </View>
                 ) : null}
+
+                {result.tags && result.tags.length > 0 ? (
+                  <View style={styles.tagsRow}>
+                    {result.tags.map((tag) => (
+                      <View key={tag} style={styles.tag}>
+                        <Text style={styles.tagText}>{tag}</Text>
+                      </View>
+                    ))}
+                  </View>
+                ) : null}
+
+                <View style={styles.infoCard}>
+                  {address ? (
+                    <View style={styles.infoRow}>
+                      <Ionicons name="location-outline" style={styles.infoIcon} />
+                      <Text style={styles.infoText}>{address}</Text>
+                    </View>
+                  ) : null}
+
+                  {result.display_phone ? (
+                    <View style={styles.infoRow}>
+                      <Ionicons name="call-outline" style={styles.infoIcon} />
+                      <Text style={styles.infoText}>{result.display_phone}</Text>
+                    </View>
+                  ) : null}
+
+                  {result.deliveryFee ? (
+                    <View style={styles.infoRow}>
+                      <Ionicons name="bicycle-outline" style={styles.infoIcon} />
+                      <Text style={styles.infoText}>
+                        Delivery {formatUGX(result.deliveryFee)} · {result.deliveryTime || '25–35 min'}
+                      </Text>
+                    </View>
+                  ) : null}
+                </View>
 
                 {result.display_phone ? (
-                  <View style={styles.infoRow}>
-                    <Ionicons name="call-outline" style={styles.infoIcon} />
-                    <Text style={styles.infoText}>{result.display_phone}</Text>
-                  </View>
+                  <PressableScale
+                    style={styles.orderButton}
+                    onPress={() => Linking.openURL(`tel:${result.display_phone.replace(/\s/g, '')}`)}
+                    accessibilityRole="link"
+                  >
+                    <Text style={styles.orderButtonText}>Call to order</Text>
+                    <Ionicons name="call" style={styles.orderButtonIcon} />
+                  </PressableScale>
                 ) : null}
 
-                {result.deliveryFee ? (
-                  <View style={styles.infoRow}>
-                    <Ionicons name="bicycle-outline" style={styles.infoIcon} />
-                    <Text style={styles.infoText}>
-                      Delivery {formatUGX(result.deliveryFee)} · {result.deliveryTime || '25–35 min'}
-                    </Text>
-                  </View>
+                {result.url ? (
+                  <Pressable
+                    style={styles.secondaryButton}
+                    onPress={() => Linking.openURL(result.url)}
+                    accessibilityRole="link"
+                  >
+                    <Text style={styles.secondaryButtonText}>View on Yelp</Text>
+                    <Ionicons name="arrow-forward" style={styles.secondaryButtonIcon} />
+                  </Pressable>
                 ) : null}
               </View>
 
-              {result.display_phone ? (
-                <PressableScale
-                  style={styles.orderButton}
-                  onPress={() => Linking.openURL(`tel:${result.display_phone.replace(/\s/g, '')}`)}
-                  accessibilityRole="link"
-                >
-                  <Text style={styles.orderButtonText}>Call to order</Text>
-                  <Ionicons name="call" style={styles.orderButtonIcon} />
-                </PressableScale>
-              ) : null}
+              <View style={styles.mainCol}>
+                {menu.length > 0 && (
+                  <>
+                    <Text style={styles.sectionTitle}>Menu</Text>
+                    <View style={styles.menuList}>
+                      {menu.map((dish, index) => {
+                        const qtyInCart = countFor(result.id, dish.name);
+                        return (
+                          <Reveal key={dish.name} delay={Math.min(index, 5) * 30}>
+                            <View style={styles.menuItem}>
+                              <Image
+                                source={dish.image}
+                                style={styles.menuItemImage}
+                                resizeMode="cover"
+                                accessibilityLabel={dish.name}
+                              />
+                              <View style={styles.menuItemText}>
+                                <Text style={styles.menuItemName}>{dish.name}</Text>
+                                {dish.description ? (
+                                  <Text style={styles.menuItemDescription}>{dish.description}</Text>
+                                ) : null}
+                                <Text style={styles.menuItemPrice}>{formatUGX(dish.price)}</Text>
+                              </View>
+                              {qtyInCart > 0 ? (
+                                <View style={styles.stepper}>
+                                  <Pressable
+                                    style={styles.stepperBtn}
+                                    onPress={() => setQty(`${result.id}::${dish.name}`, qtyInCart - 1)}
+                                    accessibilityLabel={`Remove one ${dish.name}`}
+                                  >
+                                    <Ionicons name="remove" style={styles.stepperGlyph} />
+                                  </Pressable>
+                                  <Text style={styles.stepperValue}>{qtyInCart}</Text>
+                                  <Pressable
+                                    style={styles.stepperBtnDark}
+                                    onPress={() => addItem(result, dish)}
+                                    accessibilityLabel={`Add one ${dish.name}`}
+                                  >
+                                    <Ionicons name="add" style={styles.stepperGlyphDark} />
+                                  </Pressable>
+                                </View>
+                              ) : (
+                                <Pressable
+                                  style={styles.addBtn}
+                                  onPress={() => addItem(result, dish)}
+                                  accessibilityRole="button"
+                                  accessibilityLabel={`Add ${dish.name} to cart`}
+                                >
+                                  <Ionicons name="add" style={styles.addBtnGlyph} />
+                                  <Text style={styles.addBtnText}>Add</Text>
+                                </Pressable>
+                              )}
+                            </View>
+                          </Reveal>
+                        );
+                      })}
+                    </View>
+                  </>
+                )}
 
-              {result.url ? (
-                <Pressable
-                  style={styles.secondaryButton}
-                  onPress={() => Linking.openURL(result.url)}
-                  accessibilityRole="link"
-                >
-                  <Text style={styles.secondaryButtonText}>View on Yelp</Text>
-                  <Ionicons name="arrow-forward" style={styles.secondaryButtonIcon} />
-                </Pressable>
-              ) : null}
-
-              {menu.length > 0 && (
-                <>
-                  <Text style={styles.sectionTitle}>Menu</Text>
-                  <View style={styles.menuList}>
-                    {menu.map((dish, index) => (
-                      <Reveal key={dish.name} delay={Math.min(index, 5) * 30}>
-                        <View style={styles.menuItem}>
-                          <Image
-                            source={dish.image}
-                            style={styles.menuItemImage}
-                            resizeMode="cover"
-                            accessibilityLabel={dish.name}
-                          />
-                          <View style={styles.menuItemText}>
-                            <Text style={styles.menuItemName}>{dish.name}</Text>
-                            {dish.description ? (
-                              <Text style={styles.menuItemDescription}>{dish.description}</Text>
-                            ) : null}
-                          </View>
-                          <Text style={styles.menuItemPrice}>{formatUGX(dish.price)}</Text>
-                        </View>
-                      </Reveal>
-                    ))}
-                  </View>
-                </>
-              )}
-
-              {photos.length > 0 && (
-                <>
-                  <Text style={styles.sectionTitle}>Photos</Text>
-                  <View style={styles.photoGrid}>
-                    {photos.map((photo, index) => (
-                      <Image
-                        key={index}
-                        source={resolveImage(photo)}
-                        style={styles.photo}
-                        resizeMode="cover"
-                        accessibilityLabel={`${result.name} photo`}
-                      />
-                    ))}
-                  </View>
-                </>
-              )}
+                {photos.length > 0 && (
+                  <>
+                    <Text style={styles.sectionTitle}>Photos</Text>
+                    <View style={styles.photoGrid}>
+                      {photos.map((photo, index) => (
+                        <Image
+                          key={index}
+                          source={resolveImage(photo)}
+                          style={styles.photo}
+                          resizeMode="cover"
+                          accessibilityLabel={`${result.name} photo`}
+                        />
+                      ))}
+                    </View>
+                  </>
+                )}
+              </View>
             </View>
           </Reveal>
-        </ScrollView>
-      </View>
+        </View>
+      </ScrollView>
+
+      {totals.itemCount > 0 ? (
+        <Pressable
+          style={styles.cartBar}
+          onPress={() => navigation.navigate('Cart')}
+          accessibilityRole="button"
+          accessibilityLabel={`View cart, ${totals.itemCount} items`}
+        >
+          <View style={styles.cartBarLeft}>
+            <View style={styles.cartBarCount}>
+              <Text style={styles.cartBarCountText}>{totals.itemCount}</Text>
+            </View>
+            <Text style={styles.cartBarText}>View cart</Text>
+          </View>
+          <Text style={styles.cartBarTotal}>{formatUGX(totals.subtotal)}</Text>
+        </Pressable>
+      ) : null}
     </SafeAreaView>
   );
 };
@@ -280,34 +350,33 @@ const ResultsShowScreen = ({ route }) => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Platform.OS === 'web' ? colors.surfaceMuted : colors.canvas,
-  },
-  webFrame: {
-    flex: 1,
-    width: '100%',
-    maxWidth: 520,
-    alignSelf: 'center',
     backgroundColor: colors.canvas,
-    ...(Platform.OS === 'web'
-      ? {
-          shadowColor: '#000',
-          shadowOpacity: 0.08,
-          shadowRadius: 30,
-          shadowOffset: { width: 0, height: 0 },
-        }
-      : {}),
   },
   scroll: {
     flex: 1,
   },
   content: {
-    paddingBottom: 44,
+    paddingBottom: 100,
+  },
+  container: {
+    width: '100%',
+    maxWidth: MAX_WIDTH,
+    alignSelf: 'center',
+    paddingHorizontal: PADDING,
   },
   centerBox: {
     flex: 1,
+    backgroundColor: colors.canvas,
+  },
+  centerInner: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.canvas,
+  },
+  errorBox: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
     padding: 24,
   },
   errorIcon: {
@@ -333,22 +402,22 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   heroWrap: {
-    padding: 12,
-    paddingBottom: 0,
+    marginTop: 24,
+    position: 'relative',
   },
   heroImage: {
     width: '100%',
-    height: 270,
+    height: 340,
     borderRadius: 26,
     backgroundColor: colors.surfaceMuted,
   },
   floatingBack: {
     position: 'absolute',
-    top: 24,
-    left: 24,
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    top: 16,
+    left: 16,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: 'rgba(255, 255, 255, 0.96)',
     alignItems: 'center',
     justifyContent: 'center',
@@ -364,8 +433,8 @@ const styles = StyleSheet.create({
   },
   heroBadge: {
     position: 'absolute',
-    right: 24,
-    bottom: 12,
+    right: 16,
+    bottom: 16,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.96)',
@@ -383,16 +452,17 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: colors.ink,
   },
-  body: {
-    padding: 20,
+  head: {
+    paddingTop: 22,
+    paddingBottom: 8,
   },
   name: {
-    fontSize: 28,
+    fontSize: 34,
     fontWeight: '900',
     color: colors.ink,
-    letterSpacing: -0.8,
+    letterSpacing: -1,
     marginBottom: 8,
-    lineHeight: 33,
+    lineHeight: 40,
   },
   ratingRow: {
     flexDirection: 'row',
@@ -432,7 +502,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexWrap: 'wrap',
     gap: 6,
-    marginBottom: 12,
+    marginBottom: 4,
   },
   areaIcon: {
     fontSize: 13,
@@ -461,6 +531,25 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '900',
     color: colors.accentDark,
+  },
+  layout: {
+    gap: 24,
+    marginTop: 12,
+  },
+  layoutDesktop: {
+    flexDirection: 'row-reverse',
+    alignItems: 'flex-start',
+  },
+  mainCol: {
+    flex: 1,
+    minWidth: 0,
+  },
+  sideCol: {
+    width: '100%',
+  },
+  sideColDesktop: {
+    width: 360,
+    flexShrink: 0,
   },
   aiBox: {
     backgroundColor: colors.cream,
@@ -574,11 +663,11 @@ const styles = StyleSheet.create({
     marginLeft: 6,
   },
   sectionTitle: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: '900',
     color: colors.ink,
     letterSpacing: -0.5,
-    marginTop: 28,
+    marginTop: 8,
     marginBottom: 12,
   },
   menuList: {
@@ -594,14 +683,15 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   menuItemImage: {
-    width: 58,
-    height: 58,
+    width: 62,
+    height: 62,
     borderRadius: 13,
     backgroundColor: colors.surfaceMuted,
     marginRight: 12,
   },
   menuItemText: {
     flex: 1,
+    minWidth: 0,
     paddingRight: 10,
   },
   menuItemName: {
@@ -619,11 +709,56 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '900',
     color: colors.accent,
+    marginTop: 4,
+  },
+  addBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: colors.accentSoft,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  addBtnGlyph: { fontSize: 15, color: colors.accentDark },
+  addBtnText: { fontSize: 12, fontWeight: '900', color: colors.accentDark },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surfaceMuted,
+    borderRadius: 999,
+    padding: 3,
+  },
+  stepperBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepperBtnDark: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepperGlyph: { fontSize: 16, color: colors.ink },
+  stepperGlyphDark: { fontSize: 16, color: '#fff' },
+  stepperValue: {
+    minWidth: 24,
+    textAlign: 'center',
+    fontSize: 13,
+    fontWeight: '900',
+    color: colors.ink,
   },
   photoGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 10,
+    marginBottom: 10,
   },
   photo: {
     width: '48%',
@@ -631,6 +766,40 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     backgroundColor: colors.surfaceMuted,
   },
+  cartBar: {
+    position: 'absolute',
+    left: 16,
+    right: 16,
+    bottom: 16,
+    alignSelf: 'center',
+    maxWidth: 520,
+    width: '92%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.ink,
+    borderRadius: 999,
+    paddingHorizontal: 18,
+    paddingVertical: 14,
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6,
+  },
+  cartBarLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  cartBarCount: {
+    minWidth: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 6,
+  },
+  cartBarCountText: { color: '#fff', fontSize: 12, fontWeight: '900' },
+  cartBarText: { color: '#fff', fontSize: 14, fontWeight: '900' },
+  cartBarTotal: { color: '#fff', fontSize: 14, fontWeight: '900' },
 });
 
 export default ResultsShowScreen;

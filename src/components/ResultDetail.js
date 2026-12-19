@@ -3,13 +3,13 @@ import { View, Text, StyleSheet, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, formatUGX } from '../theme';
 
-const ResultDetail = ({ result }) => {
+const ResultDetail = ({ result, style }) => {
   const categories = (result.categories || []).map((category) => category.title).join(' · ');
   const imageSource = result.image ? result.image : { uri: result.image_url };
   const address = result.location?.display_address?.join(', ');
 
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, style]}>
       <View style={styles.imageWrap}>
         <Image
           style={styles.imageStyle}
@@ -79,8 +79,6 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     borderRadius: 22,
-    marginHorizontal: 20,
-    marginBottom: 16,
     borderWidth: 1,
     borderColor: colors.line,
     overflow: 'hidden',
@@ -96,7 +94,7 @@ const styles = StyleSheet.create({
   },
   imageStyle: {
     width: '100%',
-    height: 175,
+    height: 180,
     borderRadius: 16,
     backgroundColor: colors.surfaceMuted,
   },

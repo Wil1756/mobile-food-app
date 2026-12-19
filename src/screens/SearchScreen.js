@@ -20,6 +20,7 @@ import SearchBar from '../components/SearchBar';
 import Reveal from '../components/Reveal';
 import HeroReel from '../components/HeroReel';
 import PressableScale from '../components/PressableScale';
+import WebHeader from '../components/WebHeader';
 import useResults from '../hooks/useResults';
 import {
   CATEGORIES,
@@ -37,6 +38,10 @@ const SERVING_ROLEX = require('../../assets/food/serving-rolex.jpg');
 const SERVING_PLATTER = require('../../assets/food/serving-platter.jpg');
 const HERO_IMAGES = [HERO_IMAGE, SERVING_PLATTER, SERVING_ROLEX];
 
+const MAX_WIDTH = 1180;
+const PADDING = 24;
+const DISH_GAP = 14;
+
 const FEATURES = [
   { icon: 'ribbon-outline', title: 'Top local kitchens', sub: 'Every kitchen rated 4.6 or higher.' },
   { icon: 'map-outline', title: 'District to district', sub: 'From Kampala to Karamoja.' },
@@ -46,7 +51,11 @@ const FEATURES = [
 const SearchScreen = () => {
   const navigation = useNavigation();
   const { width } = useWindowDimensions();
-  const isNarrow = width < 380;
+  const contentWidth = Math.max(280, Math.min(width, MAX_WIDTH) - PADDING * 2);
+  const isDesktop = contentWidth >= 860;
+  const dishCols = contentWidth >= 940 ? 4 : contentWidth >= 660 ? 3 : contentWidth >= 420 ? 2 : 1;
+  const dishWidth = Math.floor((contentWidth - DISH_GAP * (dishCols - 1)) / dishCols);
+
   const [term, setTerm] = useState('');
   const [category, setCategory] = useState('All');
   const [region, setRegion] = useState('all');
@@ -92,10 +101,10 @@ const SearchScreen = () => {
       if (district !== 'all' && dish.district !== district) return false;
       return true;
     });
-    return pool.slice(0, 8);
-  }, [region, district]);
+    return pool.slice(0, dishCols * 2);
+  }, [region, district, dishCols]);
 
-  const aiPicks = useMemo(() => getAiPicks({ region, district, limit: 3 }), [region, district]);
+  const aiPicks = useMemo(() => getAiPicks({ region, district, limit: dishCols }), [region, district, dishCols]);
   const cravingExamples = useMemo(() => getCravingExamples(region), [region]);
 
   const handleCategory = (label) => {
@@ -137,7 +146,7 @@ const SearchScreen = () => {
     resetToList();
     setShowDistricts(false);
     requestAnimationFrame(() => {
-      scrollRef.current?.scrollTo({ y: 760, animated: true });
+      scrollRef.current?.scrollTo({ y: 640, animated: true });
     });
   };
 
@@ -165,86 +174,69 @@ const SearchScreen = () => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.webFrame}>
-        <ScrollView
-          ref={scrollRef}
-          style={styles.viewStyle}
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-        >
-          {/* Top bar */}
-          <Reveal>
-            <View style={styles.topBar}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.brand}>Njala</Text>
-                <View style={styles.locationRow}>
-                  <Ionicons name="location" style={styles.locationIcon} />
-                  <Text style={styles.locationLabel} numberOfLines={1}>
-                    Eating in {district !== 'all' ? `${district}, ${regionName}` : regionName}
+      <ScrollView
+        ref={scrollRef}
+        style={styles.viewStyle}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        stickyHeaderIndices={[0]}
+      >
+        <WebHeader active="home" />
+
+        {/* Hero */}
+        <View style={styles.heroSection}>
+          <View style={styles.container}>
+            <View style={[styles.heroRow, isDesktop && styles.heroRowDesktop]}>
+              <View style={styles.heroCopy}>
+                <View style={styles.kickerPill}>
+                  <Text style={styles.kickerText}>THE PEARL OF AFRICAN DISHES</Text>
+                </View>
+                <Text style={[styles.heroTitle, isDesktop && styles.heroTitleDesktop]}>
+                  The pearl of{'\n'}African dishes.
+                </Text>
+                <Text style={styles.heroSub}>
+                  Order from Uganda&apos;s best local kitchens. Rolex in Jinja, malewa in Mbale,
+                  eshabwe in Mbarara. District to district.
+                </Text>
+                <View style={styles.searchWrap}>
+                  <SearchBar
+                    term={term}
+                    onTermChange={setTerm}
+                    onTermSubmit={() => searchApi(term)}
+                  />
+                </View>
+                <View style={styles.heroActions}>
+                  <PressableScale
+                    style={styles.primaryBtn}
+                    onPress={openDistrictSheet}
+                    accessibilityRole="button"
+                    accessibilityLabel="Explore all districts in Uganda"
+                  >
+                    <Text style={styles.primaryBtnText}>Explore all districts</Text>
+                    <Ionicons name="arrow-forward" style={styles.primaryBtnIcon} />
+                  </PressableScale>
+                  <Text style={styles.heroMeta}>
+                    {DEMO_BUSINESSES.length} kitchens · {new Set(DEMO_BUSINESSES.map((i) => i.district)).size} districts
                   </Text>
                 </View>
               </View>
-              <View style={styles.avatar}>
-                <Text style={styles.avatarText}>N</Text>
+
+              <View style={[styles.heroMedia, isDesktop && styles.heroMediaDesktop]}>
+                <HeroReel images={HERO_IMAGES} style={styles.hero}>
+                  <View style={styles.heroOverlay}>
+                    <View style={styles.heroBadge}>
+                      <Ionicons name="star" style={styles.heroBadgeStar} />
+                      <Text style={styles.heroBadgeText}>Top rated local food · 4.6+</Text>
+                    </View>
+                  </View>
+                </HeroReel>
               </View>
             </View>
-          </Reveal>
+          </View>
+        </View>
 
-          {/* Hero text block */}
-          <Reveal delay={40}>
-            <View style={styles.heroText}>
-              <View style={styles.kickerPill}>
-                <Text style={styles.kickerText}>THE PEARL OF AFRICAN DISHES</Text>
-              </View>
-              <Text style={styles.heroTitle}>The pearl of{'\n'}African dishes.</Text>
-              <Text style={styles.heroSub}>
-                Order from Uganda's best local kitchens. Rolex in Jinja, malewa in Mbale,
-                eshabwe in Mbarara. District to district.
-              </Text>
-            </View>
-          </Reveal>
-
-          {/* Search bar (Bites style) */}
-          <Reveal delay={70}>
-            <View style={styles.searchWrap}>
-              <SearchBar
-                term={term}
-                onTermChange={setTerm}
-                onTermSubmit={() => searchApi(term)}
-              />
-              <View style={styles.heroActions}>
-                <PressableScale
-                  style={styles.primaryBtn}
-                  onPress={openDistrictSheet}
-                  accessibilityRole="button"
-                  accessibilityLabel="Explore all districts in Uganda"
-                >
-                  <Text style={styles.primaryBtnText}>Explore all districts</Text>
-                  <Ionicons name="arrow-forward" style={styles.primaryBtnIcon} />
-                </PressableScale>
-                <Text style={styles.heroMeta}>
-                  {DEMO_BUSINESSES.length} kitchens · {new Set(DEMO_BUSINESSES.map((i) => i.district)).size} districts
-                </Text>
-              </View>
-            </View>
-          </Reveal>
-
-          {/* Hero photo reel */}
-          <Reveal delay={100}>
-            <HeroReel
-              images={HERO_IMAGES}
-              style={[styles.hero, isNarrow && styles.heroCompact]}
-            >
-              <View style={styles.heroOverlay}>
-                <View style={styles.heroBadge}>
-                  <Ionicons name="star" style={styles.heroBadgeStar} />
-                  <Text style={styles.heroBadgeText}>Top rated local food · 4.6+</Text>
-                </View>
-              </View>
-            </HeroReel>
-          </Reveal>
-
+        <View style={styles.container}>
           {/* Feature strip */}
           <Reveal delay={130}>
             <View style={styles.featureStrip}>
@@ -260,7 +252,7 @@ const SearchScreen = () => {
             </View>
           </Reveal>
 
-          {/* Craving something? categories */}
+          {/* Categories */}
           <Reveal delay={160}>
             <View style={styles.sectionHeader}>
               <Text style={styles.sectionTitle}>Craving something?</Text>
@@ -356,7 +348,7 @@ const SearchScreen = () => {
 
           {/* AI craving finder */}
           <Reveal delay={210}>
-            <View style={styles.aiCard}>
+            <View style={[styles.aiCard, isDesktop && styles.aiCardDesktop]}>
               <View style={styles.aiHeader}>
                 <View style={styles.aiIconWrap}>
                   <Ionicons name="flash" style={styles.aiIcon} />
@@ -413,7 +405,7 @@ const SearchScreen = () => {
                   </Text>
                   {aiResults.length === 0 ? (
                     <Text style={styles.aiEmpty}>
-                      Try a dish name, a district, a budget like "under 10k", or "vegetarian".
+                      Try a dish name, a district, a budget like &quot;under 10k&quot;, or &quot;vegetarian&quot;.
                     </Text>
                   ) : (
                     aiResults.map((dish, index) => (
@@ -460,15 +452,11 @@ const SearchScreen = () => {
                     <Text style={styles.pickPillText}>AI</Text>
                   </View>
                 </View>
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={styles.dishRow}
-                >
+                <View style={styles.dishGrid}>
                   {aiPicks.map((dish, index) => (
                     <Reveal key={`${dish.restaurantId}-${dish.name}`} delay={Math.min(index, 4) * 35}>
                       <PressableScale
-                        style={[styles.dishCard, isNarrow && styles.dishCardNarrow]}
+                        style={[styles.dishCard, { width: dishWidth }]}
                         onPress={() => openDish(dish)}
                         accessibilityRole="button"
                         accessibilityLabel={`${dish.name} at ${dish.restaurantName}`}
@@ -493,7 +481,7 @@ const SearchScreen = () => {
                       </PressableScale>
                     </Reveal>
                   ))}
-                </ScrollView>
+                </View>
               </View>
             </Reveal>
           )}
@@ -521,15 +509,11 @@ const SearchScreen = () => {
                       </View>
                       <Text style={styles.sectionHint}>Tap to view</Text>
                     </View>
-                    <ScrollView
-                      horizontal
-                      showsHorizontalScrollIndicator={false}
-                      contentContainerStyle={styles.dishRow}
-                    >
+                    <View style={styles.dishGrid}>
                       {trending.map((dish, index) => (
                         <Reveal key={`${dish.restaurantId}-${dish.name}`} delay={Math.min(index, 4) * 35}>
                           <PressableScale
-                            style={styles.dishCard}
+                            style={[styles.dishCard, { width: dishWidth }]}
                             onPress={() => openDish(dish)}
                             accessibilityRole="button"
                             accessibilityLabel={`${dish.name} at ${dish.restaurantName}`}
@@ -549,7 +533,7 @@ const SearchScreen = () => {
                           </PressableScale>
                         </Reveal>
                       ))}
-                    </ScrollView>
+                    </View>
                   </View>
                 </Reveal>
               )}
@@ -570,8 +554,8 @@ const SearchScreen = () => {
             Prices in UGX · {DEMO_BUSINESSES.length} curated top-rated kitchens across{' '}
             {new Set(DEMO_BUSINESSES.map((item) => item.district)).size} districts of Uganda
           </Text>
-        </ScrollView>
-      </View>
+        </View>
+      </ScrollView>
 
       <Modal
         visible={showDistricts}
@@ -653,22 +637,7 @@ const SearchScreen = () => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Platform.OS === 'web' ? colors.surfaceMuted : colors.canvas,
-  },
-  webFrame: {
-    flex: 1,
-    width: '100%',
-    maxWidth: 520,
-    alignSelf: 'center',
     backgroundColor: colors.canvas,
-    ...(Platform.OS === 'web'
-      ? {
-          shadowColor: '#000',
-          shadowOpacity: 0.08,
-          shadowRadius: 30,
-          shadowOffset: { width: 0, height: 0 },
-        }
-      : {}),
   },
   viewStyle: {
     flex: 1,
@@ -677,56 +646,38 @@ const styles = StyleSheet.create({
   content: {
     paddingBottom: 40,
   },
-  /* Top bar */
-  topBar: {
+  container: {
+    width: '100%',
+    maxWidth: MAX_WIDTH,
+    alignSelf: 'center',
+    paddingHorizontal: PADDING,
+  },
+  /* Hero */
+  heroSection: {
+    width: '100%',
+    backgroundColor: colors.cream,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.line,
+  },
+  heroRow: {
+    paddingVertical: 36,
+    gap: 28,
+  },
+  heroRowDesktop: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingTop: 14,
-    paddingBottom: 6,
-    gap: 12,
+    paddingVertical: 56,
+    gap: 48,
   },
-  brand: {
-    fontSize: 28,
-    fontWeight: '900',
-    color: colors.ink,
-    letterSpacing: -1,
-    marginBottom: 2,
+  heroCopy: {
+    flex: 1,
   },
-  locationRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  heroMedia: {
+    width: '100%',
   },
-  locationIcon: {
-    fontSize: 12,
-    color: colors.accent,
-    marginRight: 4,
-  },
-  locationLabel: {
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 0.7,
-    textTransform: 'uppercase',
-    color: colors.muted,
-  },
-  avatar: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '900',
-  },
-  /* Hero text */
-  heroText: {
-    paddingHorizontal: 20,
-    paddingTop: 12,
+  heroMediaDesktop: {
+    width: 500,
+    flexShrink: 0,
   },
   kickerPill: {
     alignSelf: 'flex-start',
@@ -734,7 +685,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 5,
-    marginBottom: 12,
+    marginBottom: 14,
   },
   kickerText: {
     fontSize: 10,
@@ -748,24 +699,29 @@ const styles = StyleSheet.create({
     color: colors.ink,
     letterSpacing: -1.6,
     lineHeight: 42,
-    marginBottom: 12,
+    marginBottom: 14,
+  },
+  heroTitleDesktop: {
+    fontSize: 62,
+    lineHeight: 62,
+    letterSpacing: -2.4,
   },
   heroSub: {
-    fontSize: 15,
+    fontSize: 16,
     color: colors.soft,
-    lineHeight: 22,
+    lineHeight: 24,
     fontWeight: '500',
+    maxWidth: 560,
   },
-  /* Search */
   searchWrap: {
-    marginTop: 18,
-    paddingHorizontal: 20,
+    marginTop: 22,
+    maxWidth: 560,
   },
   heroActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 14,
-    gap: 10,
+    marginTop: 16,
+    gap: 12,
     flexWrap: 'wrap',
   },
   primaryBtn: {
@@ -773,8 +729,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.ink,
     borderRadius: 999,
-    paddingHorizontal: 18,
-    paddingVertical: 12,
+    paddingHorizontal: 20,
+    paddingVertical: 13,
   },
   primaryBtnText: {
     color: '#fff',
@@ -787,27 +743,22 @@ const styles = StyleSheet.create({
     marginLeft: 7,
   },
   heroMeta: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700',
     color: colors.muted,
   },
-  /* Hero image */
   hero: {
-    marginHorizontal: 20,
-    marginTop: 20,
-    height: 230,
+    width: '100%',
+    height: 300,
     borderRadius: 26,
     overflow: 'hidden',
     justifyContent: 'flex-end',
     backgroundColor: colors.ink,
   },
-  heroCompact: {
-    height: 205,
-  },
   heroOverlay: {
     flex: 1,
     justifyContent: 'flex-end',
-    padding: 14,
+    padding: 16,
     backgroundColor: 'rgba(0, 0, 0, 0.18)',
   },
   heroBadge: {
@@ -832,66 +783,64 @@ const styles = StyleSheet.create({
   /* Feature strip */
   featureStrip: {
     flexDirection: 'row',
-    marginHorizontal: 20,
-    marginTop: 22,
-    gap: 8,
+    flexWrap: 'wrap',
+    marginTop: 28,
+    gap: 20,
   },
   feature: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 180,
   },
   featureIconWrap: {
-    width: 34,
-    height: 34,
-    borderRadius: 11,
+    width: 38,
+    height: 38,
+    borderRadius: 12,
     backgroundColor: colors.accentSoft,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 8,
+    marginBottom: 10,
   },
   featureIcon: {
-    fontSize: 17,
+    fontSize: 18,
     color: colors.accent,
   },
   featureTitle: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '800',
     color: colors.ink,
-    marginBottom: 2,
-    lineHeight: 16,
+    marginBottom: 3,
   },
   featureSub: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.muted,
-    lineHeight: 15,
+    lineHeight: 17,
   },
   /* Section headers */
   sectionHeader: {
-    paddingHorizontal: 20,
-    marginTop: 28,
-    marginBottom: 12,
+    marginTop: 36,
+    marginBottom: 14,
   },
   sectionHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    marginBottom: 12,
+    marginBottom: 16,
     gap: 12,
   },
   sectionTitle: {
-    fontSize: 22,
+    fontSize: 26,
     fontWeight: '900',
     color: colors.ink,
-    letterSpacing: -0.6,
+    letterSpacing: -0.7,
   },
   sectionSub: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
     color: colors.muted,
-    marginTop: 2,
+    marginTop: 3,
   },
   sectionHint: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700',
     color: colors.accent,
   },
@@ -915,15 +864,15 @@ const styles = StyleSheet.create({
   },
   /* Categories */
   categories: {
-    paddingHorizontal: 20,
     gap: 8,
+    paddingRight: 12,
   },
   categoryChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.cream,
+    backgroundColor: colors.surface,
     borderRadius: 999,
-    paddingHorizontal: 14,
+    paddingHorizontal: 15,
     paddingVertical: 10,
     borderWidth: 1,
     borderColor: colors.line,
@@ -946,9 +895,8 @@ const styles = StyleSheet.create({
   },
   /* Pickers */
   pickerLabel: {
-    marginTop: 26,
-    marginHorizontal: 20,
-    marginBottom: 10,
+    marginTop: 32,
+    marginBottom: 12,
     fontSize: 12,
     fontWeight: '900',
     letterSpacing: 0.6,
@@ -956,8 +904,8 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   regionRow: {
-    paddingHorizontal: 20,
     gap: 8,
+    paddingRight: 12,
   },
   regionChip: {
     backgroundColor: colors.surface,
@@ -980,9 +928,9 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   districtRow: {
-    paddingHorizontal: 20,
-    paddingTop: 8,
+    paddingTop: 10,
     gap: 6,
+    paddingRight: 12,
   },
   districtChip: {
     backgroundColor: colors.surfaceMuted,
@@ -1006,13 +954,15 @@ const styles = StyleSheet.create({
   },
   /* AI card */
   aiCard: {
-    marginHorizontal: 20,
-    marginTop: 24,
+    marginTop: 28,
     borderRadius: 22,
-    padding: 16,
+    padding: 18,
     backgroundColor: colors.cream,
     borderWidth: 1,
     borderColor: colors.line,
+  },
+  aiCardDesktop: {
+    maxWidth: 760,
   },
   aiHeader: {
     flexDirection: 'row',
@@ -1149,10 +1099,9 @@ const styles = StyleSheet.create({
   demoBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: 20,
-    marginTop: 16,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
+    marginTop: 18,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
     backgroundColor: colors.accentSoft,
     borderRadius: 14,
   },
@@ -1168,18 +1117,16 @@ const styles = StyleSheet.create({
     color: colors.accentDark,
     lineHeight: 16,
   },
-  /* Dish rows */
+  /* Dish grid */
   trendingSection: {
-    marginTop: 26,
-    marginBottom: 6,
+    marginTop: 34,
   },
-  dishRow: {
-    paddingLeft: 20,
-    paddingRight: 8,
-    gap: 12,
+  dishGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: DISH_GAP,
   },
   dishCard: {
-    width: 170,
     backgroundColor: colors.surface,
     borderRadius: 20,
     borderWidth: 1,
@@ -1191,12 +1138,9 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     elevation: 1,
   },
-  dishCardNarrow: {
-    width: 152,
-  },
   dishImage: {
     width: '100%',
-    height: 100,
+    height: 130,
     borderRadius: 14,
     backgroundColor: colors.surfaceMuted,
     marginBottom: 9,
@@ -1223,13 +1167,13 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   dishName: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '900',
     color: colors.ink,
     marginBottom: 2,
   },
   dishRestaurant: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.soft,
     marginBottom: 4,
     fontWeight: '600',
@@ -1245,7 +1189,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   dishPrice: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '900',
     color: colors.accent,
   },
@@ -1297,11 +1241,10 @@ const styles = StyleSheet.create({
   },
   footerNote: {
     textAlign: 'center',
-    fontSize: 11,
+    fontSize: 12,
     color: colors.muted,
-    marginTop: 16,
-    paddingHorizontal: 20,
-    lineHeight: 16,
+    marginTop: 28,
+    lineHeight: 18,
     fontWeight: '600',
   },
   /* District sheet */
@@ -1313,7 +1256,7 @@ const styles = StyleSheet.create({
   },
   sheet: {
     width: '100%',
-    maxWidth: 520,
+    maxWidth: 680,
     maxHeight: '84%',
     backgroundColor: colors.surface,
     borderTopLeftRadius: 26,
@@ -1323,7 +1266,7 @@ const styles = StyleSheet.create({
   sheetHeader: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    paddingHorizontal: 20,
+    paddingHorizontal: 24,
     paddingBottom: 12,
   },
   sheetTitle: {
@@ -1352,7 +1295,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   sheetBody: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 24,
     paddingBottom: 28,
   },
   sheetGroup: {

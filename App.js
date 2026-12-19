@@ -4,24 +4,31 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 import SearchScreen from './src/screens/SearchScreen';
 import ResultsShowScreen from './src/screens/ResultsShowScreen';
+import CartScreen from './src/screens/CartScreen';
+import OrderSuccessScreen from './src/screens/OrderSuccessScreen';
+import { CartProvider } from './src/context/CartContext';
 import { colors } from './src/theme';
 
 const Stack = createNativeStackNavigator();
 
 function App() {
   return (
-    <NavigationContainer>
-      <StatusBar style="dark" />
-      <Stack.Navigator
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.canvas },
-        }}
-      >
-        <Stack.Screen name="Search" component={SearchScreen} />
-        <Stack.Screen name="Results" component={ResultsShowScreen} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <CartProvider>
+      <NavigationContainer>
+        <StatusBar style="dark" />
+        <Stack.Navigator
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.canvas },
+          }}
+        >
+          <Stack.Screen name="Search" component={SearchScreen} />
+          <Stack.Screen name="Results" component={ResultsShowScreen} />
+          <Stack.Screen name="Cart" component={CartScreen} />
+          <Stack.Screen name="OrderSuccess" component={OrderSuccessScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </CartProvider>
   );
 }
 

@@ -16,6 +16,14 @@ All dish photos in `assets/food/` are real photos from Wikimedia Commons and are
 | `assets/food/eshabwe-dip.jpg` | [Eshabwe.jpg](https://commons.wikimedia.org/wiki/File:Eshabwe.jpg) | Erinamukuta | CC BY-SA 4.0 |
 | `assets/food/fish.jpg` | [Garnished Grilled Tilapia.jpg](https://commons.wikimedia.org/wiki/File:Garnished_Grilled_Tilapia.jpg) | Flixtey | CC BY-SA 4.0 |
 | `assets/food/fish-grilled.jpg` | [Grilled Tilapia 0.jpg](https://commons.wikimedia.org/wiki/File:Grilled_Tilapia_0.jpg) | DromoTetteh | CC BY-SA 4.0 |
+| `assets/food/plantain-fried.jpg` | [Kelewele.jpg](https://commons.wikimedia.org/wiki/File:Kelewele.jpg) (cropped) | Mac-Jordan Degadjor (via Tbom824) | CC BY 2.0 |
+| `assets/food/sombe-kalo.jpg` | [Sombe sauce served with kalo and avocado.jpg](https://commons.wikimedia.org/wiki/File:Sombe_sauce_served_with_kalo_and_avocado.jpg) | BalukuBrian | CC BY-SA 4.0 |
+| `assets/food/silver-fish-sack.jpg` | [Products of Mukene produced at Katosi landing site.jpg](https://commons.wikimedia.org/wiki/File:Products_of_Mukene_produced_at_Katosi_landing_site.jpg) (cropped) | Ssemmanda will | CC BY-SA 4.0 |
+| `assets/food/matooke-groundnut-stew.jpg` | [Ground Nuts stew with Matooke, Sweet potatoes and Nakati.jpg](https://commons.wikimedia.org/wiki/File:Ground_Nuts_stew_with_Matooke,_Sweet_potatoes_and_Nakati.jpg) | Owobusingye | CC BY-SA 4.0 |
+| `assets/food/beef-slices.jpg` | [Succulent Beef Slices with Creamy Mustard Sauce.jpg](https://commons.wikimedia.org/wiki/File:Succulent_Beef_Slices_with_Creamy_Mustard_Sauce.jpg) | Srujanabotcha | CC BY-SA 4.0 |
+| `assets/food/groundnut-paste-jars.jpg` | [A container of fresh groundnut paste.jpg](https://commons.wikimedia.org/wiki/File:A_container_of_fresh_groundnut_paste.jpg) | Uthman salma | CC0 |
+| `assets/food/rolex-prepared.jpg` | [Well prepared rolex red to eat.jpg](https://commons.wikimedia.org/wiki/File:Well_prepared_rolex_red_to_eat.jpg) | Zahara5555 | CC BY-SA 4.0 |
+| `assets/food/smoked-fish-smoker.jpg` | [Smoked fish.jpg](https://commons.wikimedia.org/wiki/File:Smoked_fish.jpg) | Daniela | CC BY 2.0 |
 | `assets/food/fish-chips.jpg` | [A customer happy with ready Fried Fish, chips, matooke kacumbali.jpg](https://commons.wikimedia.org/wiki/File:A_customer_happy_with_ready_Fried_Fish,_chips,_matooke_kacumbali.jpg) | Ssemmanda will | CC BY-SA 4.0 |
 | `assets/food/gonja.jpg` | [Roasted plantains.jpg](https://commons.wikimedia.org/wiki/File:Roasted_plantains.jpg) | daSupremo | CC BY-SA 4.0 |
 | `assets/food/greens.jpg` | [Ugali na Sukumawiki.JPG](https://commons.wikimedia.org/wiki/File:Ugali_na_Sukumawiki.JPG) | Bukulu Steven | CC BY-SA 4.0 |

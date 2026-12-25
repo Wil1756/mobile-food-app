@@ -15,6 +15,14 @@ const eshabweDip = require('../../assets/food/eshabwe-dip.jpg');
 const fish = require('../../assets/food/fish.jpg');
 const fishChips = require('../../assets/food/fish-chips.jpg');
 const fishGrilled = require('../../assets/food/fish-grilled.jpg');
+const plantainFried = require('../../assets/food/plantain-fried.jpg');
+const sombeKalo = require('../../assets/food/sombe-kalo.jpg');
+const silverFishSack = require('../../assets/food/silver-fish-sack.jpg');
+const matookeGroundnutStew = require('../../assets/food/matooke-groundnut-stew.jpg');
+const beefSlices = require('../../assets/food/beef-slices.jpg');
+const groundnutPasteJars = require('../../assets/food/groundnut-paste-jars.jpg');
+const rolexPrepared = require('../../assets/food/rolex-prepared.jpg');
+const smokedFishSmoker = require('../../assets/food/smoked-fish-smoker.jpg');
 const gonja = require('../../assets/food/gonja.jpg');
 const greens = require('../../assets/food/greens.jpg');
 const kachumbari = require('../../assets/food/kachumbari.jpg');
@@ -140,7 +148,7 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Matooke & Groundnut', description: 'Steamed matooke with groundnut sauce, greens and avocado', price: 12000, image: matookeGroundnut, tags: ['vegetarian', 'filling'] },
       { name: 'Matooke Katogo', description: 'Matooke simmered in tomato and pepper sauce', price: 9000, image: katogo, tags: ['vegetarian', 'budget'] },
-      { name: 'Binyebwa & Smoked Fish', description: 'Groundnut sauce with smoked fish', price: 8000, image: smokedFishAtapa, tags: ['fish'] },
+      { name: 'Binyebwa & Smoked Fish', description: 'Groundnut sauce with smoked fish', price: 8000, image: smokedFishSmoker, tags: ['fish'] },
       { name: 'Greens', description: 'Steamed leafy greens', price: 5000, image: greens, tags: ['vegetarian'] },
     ],
   },
@@ -190,7 +198,7 @@ export const DEMO_BUSINESSES = [
     signature: 'Beef Muchomo',
     menu: [
       { name: 'Beef Muchomo', description: 'Roasted beef with chapati and kachumbari', price: 12000, image: muchomo, tags: ['beef', 'grill'] },
-      { name: 'Roasted Plantain', description: 'Gonja roasted over charcoal', price: 5000, image: gonja, tags: ['vegetarian', 'snack'] },
+      { name: 'Roasted Plantain', description: 'Gonja roasted over charcoal', price: 5000, image: plantainFried, tags: ['vegetarian', 'snack'] },
       { name: 'Kachumbari', description: 'Tomato, onion and coriander salad', price: 3000, image: kachumbari, tags: ['vegetarian'] },
     ],
   },
@@ -265,7 +273,7 @@ export const DEMO_BUSINESSES = [
     aiTags: ['breakfast', 'budget', 'filling', 'home'],
     signature: 'Katogo ya Binyebwa',
     menu: [
-      { name: 'Katogo ya Binyebwa', description: 'Matooke with rich groundnut sauce, greens and avocado', price: 8000, image: matookeGroundnut, tags: ['breakfast', 'vegetarian'] },
+      { name: 'Katogo ya Binyebwa', description: 'Matooke with rich groundnut sauce, greens and avocado', price: 8000, image: matookeGroundnutStew, tags: ['breakfast', 'vegetarian'] },
       { name: 'Matooke & Greens', description: 'Steamed matooke with greens and groundnut sauce', price: 10000, image: matooke, tags: ['breakfast', 'filling'] },
       { name: 'Rolex ya Jju', description: 'Vegetable rolex with eggs and cabbage', price: 6000, image: rolexJju, tags: ['breakfast', 'vegetarian'] },
       { name: 'African Tea', description: 'Spiced milk tea', price: 2000, image: africanTea, tags: ['drink'] },
@@ -344,7 +352,7 @@ export const DEMO_BUSINESSES = [
     aiTags: ['budget', 'breakfast', 'street', 'vegetarian', 'quick'],
     signature: 'Jinja Rolex Special',
     menu: [
-      { name: 'Jinja Rolex Special', description: 'Chapati with eggs, tomato, onion and cabbage', price: 6000, image: rolex, tags: ['breakfast', 'vegetarian'] },
+      { name: 'Jinja Rolex Special', description: 'Chapati with eggs, tomato, onion and cabbage', price: 6000, image: rolexPrepared, tags: ['breakfast', 'vegetarian'] },
       { name: 'Chapati & Chicken', description: 'Chapati with chicken and avocado kachumbari', price: 10000, image: rolexChicken, tags: ['chicken'] },
       { name: 'Kikomando', description: 'Chopped chapati mixed with beans and vegetables', price: 5000, image: kikomando, tags: ['vegetarian', 'budget'] },
       { name: 'African Tea', description: 'Spiced milk tea', price: 2000, image: africanTea, tags: ['drink'] },
@@ -397,7 +405,7 @@ export const DEMO_BUSINESSES = [
     signature: 'Malakwang with Smoked Fish',
     menu: [
       { name: 'Malakwang with Smoked Fish', description: 'Sour hibiscus leaf sauce with smoked fish', price: 12000, image: malakwang, tags: ['fish', 'traditional'] },
-      { name: 'Silver Fish & Sweet Potato', description: 'Silver fish with sweet potato, avocado and eggplant', price: 12000, image: malakwangFish, tags: ['fish', 'traditional'] },
+      { name: 'Silver Fish & Sweet Potato', description: 'Silver fish with sweet potato, avocado and eggplant', price: 12000, image: silverFishSack, tags: ['fish', 'traditional'] },
       { name: 'Eboo & Atapa', description: 'Cowpea leaves with groundnut paste and millet atapa', price: 9000, image: cowpeaLeaves, tags: ['vegetarian', 'traditional'] },
       { name: 'Greens', description: 'Steamed leafy greens', price: 5000, image: greens, tags: ['vegetarian'] },
     ],
@@ -422,7 +430,7 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'traditional', 'vegetarian', 'budget'],
     signature: 'Atapa with Eboo',
     menu: [
-      { name: 'Atapa with Eboo', description: 'Sorghum atapa with cowpea leaves and groundnut paste', price: 9000, image: kaloBasket, tags: ['vegetarian', 'traditional'] },
+      { name: 'Atapa with Eboo', description: 'Sorghum atapa with cowpea leaves and groundnut paste', price: 9000, image: sombeKalo, tags: ['vegetarian', 'traditional'] },
       { name: 'Malakwang with Smoked Fish', description: 'Sour hibiscus leaf sauce with smoked fish', price: 12000, image: malakwang, tags: ['fish', 'traditional'] },
       { name: 'Smoked Fish in Groundnut Sauce', description: 'Smoked fish in rich groundnut sauce', price: 13000, image: smokedFishAtapa, tags: ['fish', 'protein'] },
     ],
@@ -501,7 +509,7 @@ export const DEMO_BUSINESSES = [
     signature: 'Malakwang with Smoked Fish',
     menu: [
       { name: 'Malakwang with Smoked Fish', description: 'Sour hibiscus leaf sauce with smoked fish and groundnut paste', price: 14000, image: malakwang, tags: ['fish', 'traditional'] },
-      { name: 'Silver Fish & Sweet Potato', description: 'Silver fish with sweet potato, avocado and eggplant', price: 12000, image: malakwangFish, tags: ['fish'] },
+      { name: 'Silver Fish & Sweet Potato', description: 'Silver fish with sweet potato, avocado and eggplant', price: 12000, image: silverFishSack, tags: ['fish'] },
       { name: 'Kwon Kal & Boo', description: 'Millet bread with cowpea leaves and groundnut paste', price: 10000, image: kaloPan, tags: ['vegetarian', 'traditional'] },
     ],
   },
@@ -578,8 +586,8 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Atapa & Edodo', description: 'Stiff sorghum bread with amaranth greens and groundnut paste', price: 12000, image: atapa, tags: ['traditional', 'vegetarian'] },
       { name: 'Angodich', description: 'Sorghum bread made with cow ghee, served with greens and groundnut sauce', price: 10000, image: kaloBasket, tags: ['vegetarian'] },
-      { name: 'Emuna', description: 'Groundnut paste with cow ghee', price: 8000, image: odii, tags: ['snack', 'vegetarian', 'protein'] },
-      { name: 'Roasted Beef', description: 'Roasted beef with chapati and kachumbari', price: 16000, image: muchomo, tags: ['beef', 'grill'] },
+      { name: 'Emuna', description: 'Groundnut paste with cow ghee', price: 8000, image: groundnutPasteJars, tags: ['snack', 'vegetarian', 'protein'] },
+      { name: 'Roasted Beef', description: 'Roasted beef with chapati and kachumbari', price: 16000, image: beefSlices, tags: ['beef', 'grill'] },
     ],
   },
 
@@ -604,7 +612,7 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'traditional', 'treat', 'vegetarian'],
     signature: 'Eshabwe & Milk',
     menu: [
-      { name: 'Eshabwe & Milk', description: 'Whipped ghee sauce served with fresh milk', price: 20000, image: milk, tags: ['vegetarian', 'treat'] },
+      { name: 'Eshabwe & Milk', description: 'Whipped ghee sauce served with fresh milk', price: 20000, image: eshabwe, tags: ['vegetarian', 'treat'] },
       { name: 'Eshabwe', description: 'Whipped ghee sauce with rock salt', price: 5000, image: eshabwe, tags: ['vegetarian'] },
       { name: 'Kalo & Greens', description: 'Millet bread with greens and groundnut sauce', price: 10000, image: kaloSombe, tags: ['vegetarian'] },
       { name: 'Milk', description: 'Fresh Ankole milk', price: 3000, image: milk, tags: ['drink'] },

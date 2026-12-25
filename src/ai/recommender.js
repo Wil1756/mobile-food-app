@@ -233,7 +233,7 @@ export function describeKitchen(business) {
 
 export function getCravingExamples(region = 'all') {
   if (region === 'eastern') {
-    return ['Cheap malewa lunch in Mbale', 'Something spicy under 10k', 'Vegetarian atapa dinner'];
+    return ['Cheap atapa lunch in Mbale', 'Something spicy under 10k', 'Vegetarian atapa dinner'];
   }
   if (region === 'northern') {
     return ['Traditional kalo dinner in Gulu', 'Vegetarian boo under 10k', 'Filling kalo lunch'];

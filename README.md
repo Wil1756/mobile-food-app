@@ -7,7 +7,7 @@ Njala means "I eat" in Luganda. This is a React Native (Expo) food discovery app
 - **District-to-district discovery** — pick a region (Central, Eastern, Northern, Western) and then a district. The list updates to show only top-rated kitchens in that area.
 - **Explore all districts** — the hero button opens a sheet with every district grouped by region, with a kitchen count for each. Tap a district to see its kitchens.
 - **Quick motion** — the hero crossfades through food and serving photos with a slow zoom. Content reveals fade in fast (about 0.3s) and honor the device reduce-motion setting.
-- **Curated top kitchens** — 24 kitchens, all rated 4.6 or higher, each known for a regional signature: rolex in Jinja, malewa in Mbale, kalo and malakwang in Gulu, eshabwe in Mbarara, muchomo in Kampala, and more.
+- **Curated top kitchens** — 24 kitchens, all rated 4.6 or higher, each known for a regional signature: rolex in Jinja, atapa in Mbale, kalo and malakwang in Gulu, eshabwe in Mbarara, muchomo in Kampala, and more.
 - **AI craving finder** — type what you feel like eating, for example "spicy dinner under 15k in Gulu" or "cheap vegetarian lunch", and get matched dishes with the reason for each pick.
 - **AI picks for you** — top dishes in the selected region or district.
 - **AI kitchen profile** — each kitchen detail page explains what the kitchen is known for and what to order.
@@ -19,7 +19,7 @@ Njala means "I eat" in Luganda. This is a React Native (Expo) food discovery app
 | Region | Districts | Signature dishes |
 | --- | --- | --- |
 | Central | Kampala, Wakiso, Mukono, Masaka, Mityana | Rolex, luwombo, matooke, katogo, muchomo, nsenene, gonja, tilapia |
-| Eastern | Jinja, Mbale, Tororo, Soroti, Busia | Malewa, bufukye, malakwang, atapa, eboo, pilau, samosa, rolex |
+| Eastern | Jinja, Mbale, Tororo, Soroti, Busia | Atapa, bufukye, malakwang, eboo, pilau, samosa, rolex |
 | Northern | Gulu, Lira, Arua, Moroto | Kwon kal, malakwang, boo, odii, agira, kalo, anyoya, atapa, angodich |
 | Western | Mbarara, Fort Portal, Kasese, Hoima, Kabale | Eshabwe, firinda, omukaro, ekitobe, emondi, kalo, obundwe |
 

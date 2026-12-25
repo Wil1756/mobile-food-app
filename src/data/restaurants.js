@@ -234,8 +234,8 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Whole Grilled Tilapia', description: 'Whole tilapia with onion and tomato salad', price: 25000, image: fish, tags: ['fish', 'treat'] },
       { name: 'Fish & Chips', description: 'Fried fish with chips and kachumbari', price: 18000, image: fishChips, tags: ['fish'] },
-      { name: 'Nile Perch', description: 'Grilled Nile perch with chips and salad', price: 30000, image: nilePerch, tags: ['fish', 'treat'] },
-      { name: 'Chips', description: 'Hand-cut potato chips', price: 5000, image: chips, tags: ['vegetarian'] },
+      { name: 'Nile Perch', description: 'Grilled Nile perch with vegetables and lime', price: 30000, image: nilePerch, tags: ['fish', 'treat'] },
+      { name: 'Chips', description: 'Golden fried potato chips', price: 5000, image: chips, tags: ['vegetarian'] },
     ],
   },
   {
@@ -285,7 +285,7 @@ export const DEMO_BUSINESSES = [
     signature: 'Kikomando Special',
     menu: [
       { name: 'Kikomando', description: 'Chopped chapati mixed with beans and vegetables', price: 5000, image: kikomando, tags: ['budget', 'vegetarian'] },
-      { name: 'Kikomando Special', description: 'Kikomando served with avocado and cabbage salad', price: 8000, image: kikomandoSpecial, tags: ['vegetarian', 'filling'] },
+      { name: 'Kikomando Special', description: 'Kikomando served with cabbage and carrot salad', price: 8000, image: kikomandoSpecial, tags: ['vegetarian', 'filling'] },
       { name: 'Chapati', description: 'Soft layered chapati', price: 1500, image: chapati, tags: ['budget', 'vegetarian'] },
       { name: 'Beans in Tomato Sauce', description: 'Beans in rich tomato sauce', price: 6000, image: beans, tags: ['vegetarian', 'filling'] },
     ],

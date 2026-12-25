@@ -10,7 +10,7 @@ All dish photos in `assets/food/` are real photos from Wikimedia Commons and are
 | `assets/food/cassava-beans.jpg` | [Cassava with beans.jpg](https://commons.wikimedia.org/wiki/File:Cassava_with_beans.jpg) | Rogerirakoze | CC BY-SA 4.0 |
 | `assets/food/chai.jpg` | [Masala Tea 2.jpg](https://commons.wikimedia.org/wiki/File:Masala_Tea_2.jpg) | Gaurav Dhwaj Khadka | CC BY-SA 4.0 |
 | `assets/food/chapati.jpg` | [Chapati kenya.jpg](https://commons.wikimedia.org/wiki/File:Chapati_kenya.jpg) | safaritravelplus | CC0 |
-| `assets/food/chips.jpg` | ["Aesthetic Potato Chips".jpg](https://commons.wikimedia.org/wiki/File:%22Aesthetic_Potato_Chips%22.jpg) | Thamizhpparithi Maari | CC BY-SA 4.0 |
+| `assets/food/chips.jpg` | [French fries and ketchup.jpg](https://commons.wikimedia.org/wiki/File:French_fries_and_ketchup.jpg) | E4024 | CC BY-SA 4.0 |
 | `assets/food/eshabwe.jpg` | [Eshabwe(local Sauce).JPG](https://commons.wikimedia.org/wiki/File:Eshabwe(local_Sauce).JPG) | Ngumenawesamson | CC BY-SA 4.0 |
 | `assets/food/eshabwe-dip.jpg` | [Eshabwe.jpg](https://commons.wikimedia.org/wiki/File:Eshabwe.jpg) | Erinamukuta | CC BY-SA 4.0 |
 | `assets/food/fish.jpg` | [Garnished Grilled Tilapia.jpg](https://commons.wikimedia.org/wiki/File:Garnished_Grilled_Tilapia.jpg) | Flixtey | CC BY-SA 4.0 |
@@ -28,7 +28,7 @@ All dish photos in `assets/food/` are real photos from Wikimedia Commons and are
 | `assets/food/malakwang-fish.jpg` | [A dish of sweat potatoes, ovacada,egg plant and silver fish.jpg](https://commons.wikimedia.org/wiki/File:A_dish_of_sweat_potatoes,_ovacada,egg_plant_and_silver_fish.jpg) | Ph scale 56 | CC BY-SA 4.0 |
 | `assets/food/matooke.jpg` | [Plate of Matooke with Steamed Greens and Groundnut Sauce.jpg](https://commons.wikimedia.org/wiki/File:Plate_of_Matooke_with_Steamed_Greens_and_Groundnut_Sauce.jpg) | Nabunje Leticia | CC BY-SA 4.0 |
 | `assets/food/matooke-groundnut.jpg` | [A meal of Matooke with Groud nuts.jpg](https://commons.wikimedia.org/wiki/File:A_meal_of_Matooke_with_Groud_nuts.jpg) | BMKME | CC BY-SA 4.0 |
-| `assets/food/matooke-plain.jpg` | [Matooke dish.jpg](https://commons.wikimedia.org/wiki/File:Matooke_dish.jpg) | Kateregga1 | CC BY-SA 4.0 |
+| `assets/food/matooke-plain.jpg` | [Matoke, 2010.jpg](https://commons.wikimedia.org/wiki/File:Matoke,_2010.jpg) | Michele Zanin | CC BY-SA 2.0 |
 | `assets/food/milk.jpg` | [A cup of Milk.jpg](https://commons.wikimedia.org/wiki/File:A_cup_of_Milk.jpg) | Yesua Aliki Uriah | CC BY-SA 4.0 |
 | `assets/food/muchomo.jpg` | [Nyama choma - Chapati.JPG](https://commons.wikimedia.org/wiki/File:Nyama_choma_-_Chapati.JPG) | Shiku Ngigi | CC BY-SA 4.0 |
 | `assets/food/nile-perch.jpg` | [Nile Perch at Proteas Hotel, Chingola, Zambia.JPG](https://commons.wikimedia.org/wiki/File:Nile_Perch_at_Proteas_Hotel,_Chingola,_Zambia.JPG) | Kiranrad | CC BY-SA 4.0 |

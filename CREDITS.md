@@ -15,6 +15,7 @@ All dish photos in `assets/food/` are real photos from Wikimedia Commons and are
 | `assets/food/eshabwe.jpg` | [Eshabwe(local Sauce).JPG](https://commons.wikimedia.org/wiki/File:Eshabwe(local_Sauce).JPG) | Ngumenawesamson | CC BY-SA 4.0 |
 | `assets/food/eshabwe-dip.jpg` | [Eshabwe.jpg](https://commons.wikimedia.org/wiki/File:Eshabwe.jpg) | Erinamukuta | CC BY-SA 4.0 |
 | `assets/food/fish.jpg` | [Garnished Grilled Tilapia.jpg](https://commons.wikimedia.org/wiki/File:Garnished_Grilled_Tilapia.jpg) | Flixtey | CC BY-SA 4.0 |
+| `assets/food/fish-grilled.jpg` | [Grilled Tilapia 0.jpg](https://commons.wikimedia.org/wiki/File:Grilled_Tilapia_0.jpg) | DromoTetteh | CC BY-SA 4.0 |
 | `assets/food/fish-chips.jpg` | [A customer happy with ready Fried Fish, chips, matooke kacumbali.jpg](https://commons.wikimedia.org/wiki/File:A_customer_happy_with_ready_Fried_Fish,_chips,_matooke_kacumbali.jpg) | Ssemmanda will | CC BY-SA 4.0 |
 | `assets/food/gonja.jpg` | [Roasted plantains.jpg](https://commons.wikimedia.org/wiki/File:Roasted_plantains.jpg) | daSupremo | CC BY-SA 4.0 |
 | `assets/food/greens.jpg` | [Ugali na Sukumawiki.JPG](https://commons.wikimedia.org/wiki/File:Ugali_na_Sukumawiki.JPG) | Bukulu Steven | CC BY-SA 4.0 |

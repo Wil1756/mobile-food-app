@@ -34,7 +34,6 @@ const WebHeader = ({ active = 'home' }) => {
           accessibilityLabel="Njala home"
         >
           <Text style={styles.brand}>Njala</Text>
-          {!compact ? <Text style={styles.tagline}>Pearl of African dishes</Text> : null}
         </Pressable>
 
         {compact ? (
@@ -192,11 +191,6 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     color: colors.ink,
     letterSpacing: -1,
-  },
-  tagline: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: colors.muted,
   },
   nav: {
     flexDirection: 'row',

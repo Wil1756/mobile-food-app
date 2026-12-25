@@ -280,11 +280,7 @@ const SearchScreen = ({ route }) => {
             <View style={styles.heroTint} />
             <View style={[styles.heroInner, isDesktop && styles.heroInnerDesktop]}>
               <View style={styles.container}>
-                <View style={styles.kickerPill}>
-                  <Ionicons name="ribbon" style={styles.kickerIcon} />
-                  <Text style={styles.kickerText}>THE PEARL OF AFRICAN DISHES</Text>
-                </View>
-                <Text style={[styles.heroTitle, isDesktop && styles.heroTitleDesktop]}>
+                  <Text style={[styles.heroTitle, isDesktop && styles.heroTitleDesktop]}>
                   The pearl of{'\n'}African dishes.
                 </Text>
                 <Text style={styles.heroSub}>
@@ -785,29 +781,6 @@ const styles = StyleSheet.create({
   },
   heroInnerDesktop: {
     paddingVertical: 64,
-  },
-  kickerPill: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(255,255,255,0.14)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.28)',
-    borderRadius: 999,
-    paddingHorizontal: 13,
-    paddingVertical: 7,
-    marginBottom: 16,
-  },
-  kickerIcon: {
-    fontSize: 12,
-    color: '#ffd166',
-  },
-  kickerText: {
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 1.1,
-    color: '#ffffff',
   },
   heroTitle: {
     fontSize: 42,

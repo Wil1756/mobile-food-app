@@ -288,7 +288,7 @@ const SearchScreen = ({ route }) => {
                   The pearl of{'\n'}African dishes.
                 </Text>
                 <Text style={styles.heroSub}>
-                  Order from Uganda&apos;s best local kitchens. Rolex in Jinja, malewa in Mbale,
+                  Order from Uganda&apos;s best local kitchens. Rolex in Jinja, atapa in Mbale,
                   eshabwe in Mbarara. District to district.
                 </Text>
                 <View style={styles.searchWrap}>

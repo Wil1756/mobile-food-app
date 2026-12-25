@@ -20,6 +20,7 @@ const kalo = require('../../assets/food/kalo.jpg');
 const katogo = require('../../assets/food/katogo.jpg');
 const kikomando = require('../../assets/food/kikomando.jpg');
 const kikomandoSpecial = require('../../assets/food/kikomando-special.jpg');
+const kwonKalMalakwang = require('../../assets/food/kwon-kal-malakwang.jpg');
 const luwombo = require('../../assets/food/luwombo.jpg');
 const malakwang = require('../../assets/food/malakwang.jpg');
 const malakwangFish = require('../../assets/food/malakwang-fish.jpg');
@@ -34,6 +35,7 @@ const nsenene = require('../../assets/food/nsenene.jpg');
 const obushera = require('../../assets/food/obushera.jpg');
 const odii = require('../../assets/food/odii.jpg');
 const pilau = require('../../assets/food/pilau.jpg');
+const potokono = require('../../assets/food/potokono.jpg');
 const rolex = require('../../assets/food/rolex.jpg');
 const rolexChicken = require('../../assets/food/rolex-chicken.jpg');
 const rolexJju = require('../../assets/food/rolex-jju.jpg');
@@ -233,7 +235,7 @@ export const DEMO_BUSINESSES = [
     aiTags: ['dinner', 'fish', 'treat', 'grill', 'lake'],
     signature: 'Whole Grilled Tilapia',
     menu: [
-      { name: 'Whole Grilled Tilapia', description: 'Tilapia with chips, kachumbari and lemon', price: 25000, image: fish, tags: ['fish', 'treat'] },
+      { name: 'Whole Grilled Tilapia', description: 'Tilapia with chips and kachumbari', price: 25000, image: fish, tags: ['fish', 'treat'] },
       { name: 'Fish Fillet & Chips', description: 'Nile perch fillet with chips', price: 18000, image: fishFilletChips, tags: ['fish'] },
       { name: 'Nile Perch', description: 'Grilled Nile perch with spiced rice and kachumbari', price: 30000, image: nilePerch, tags: ['fish', 'treat'] },
       { name: 'Chips', description: 'Hand-cut potato chips', price: 5000, image: chips, tags: ['vegetarian'] },
@@ -442,7 +444,7 @@ export const DEMO_BUSINESSES = [
     signature: 'Beef Pilau',
     menu: [
       { name: 'Beef Pilau', description: 'Spiced rice with beef and chapati', price: 8000, image: pilau, tags: ['beef', 'spicy'] },
-      { name: 'Beef Samosa', description: 'Crisp fried pastry with spiced beef, two pieces', price: 2000, image: samosa, tags: ['snack', 'beef', 'budget'] },
+      { name: 'Beef Samosa', description: 'Crisp fried pastry with spiced beef, served with dipping sauce', price: 2000, image: samosa, tags: ['snack', 'beef', 'budget'] },
       { name: 'Kachumbari', description: 'Tomato, onion and coriander salad', price: 2000, image: kachumbari, tags: ['vegetarian', 'budget'] },
       { name: 'Chai', description: 'Sweet spiced tea', price: 1500, image: chai, tags: ['drink'] },
     ],
@@ -460,7 +462,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Acholi',
     categories: [{ title: 'Kalo' }, { title: 'Kwon Kal' }, { title: 'Traditional' }],
     image: kalo,
-    photos: [kalo, malakwang, odii],
+    photos: [kalo, kwonKalMalakwang, odii],
     location: { display_address: ['Acholi Road, Gulu', 'Gulu, Uganda' ] },
     display_phone: '+256 772 555 118',
     deliveryTime: '25–35 min',
@@ -470,7 +472,7 @@ export const DEMO_BUSINESSES = [
     signature: 'Kwon Kal & Boo',
     menu: [
       { name: 'Kwon Kal & Boo', description: 'Millet bread with cowpea leaves and groundnut paste', price: 11000, image: kalo, tags: ['traditional', 'vegetarian'] },
-      { name: 'Kwon Kal & Malakwang with Smoked Fish', description: 'Millet bread with malakwang and smoked fish', price: 15000, image: malakwang, tags: ['fish', 'protein'] },
+      { name: 'Kwon Kal & Malakwang with Smoked Fish', description: 'Millet bread with malakwang and smoked fish', price: 15000, image: kwonKalMalakwang, tags: ['fish', 'protein'] },
       { name: 'Odii', description: 'Groundnut and sesame paste side', price: 4000, image: odii, tags: ['vegetarian'] },
     ],
   },
@@ -494,8 +496,8 @@ export const DEMO_BUSINESSES = [
     aiTags: ['lunch', 'dinner', 'vegetarian', 'traditional', 'budget'],
     signature: 'Malakwang with Smoked Fish',
     menu: [
-      { name: 'Malakwang with Smoked Fish', description: 'Sour hibiscus leaf sauce with smoked fish and groundnut paste', price: 14000, image: malakwang, tags: ['fish', 'traditional'] },
-      { name: 'Malakwang with Mukene', description: 'Malakwang sauce with small silver fish', price: 12000, image: malakwangFish, tags: ['fish'] },
+      { name: 'Malakwang with Smoked Fish', description: 'Sour hibiscus leaf sauce with smoked fish, groundnut paste and atapa', price: 14000, image: malakwang, tags: ['fish', 'traditional'] },
+      { name: 'Malakwang with Mukene', description: 'Malakwang sauce with small silver fish and atapa', price: 12000, image: malakwangFish, tags: ['fish'] },
       { name: 'Kwon Kal & Boo', description: 'Millet bread with cowpea leaves and groundnut paste', price: 10000, image: kalo, tags: ['vegetarian', 'traditional'] },
     ],
   },
@@ -510,7 +512,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Lango',
     categories: [{ title: 'Odii' }, { title: 'Boo' }, { title: 'Traditional' }],
     image: odii,
-    photos: [odii, kalo, greens, malakwang],
+    photos: [odii, kalo, potokono, malakwang],
     location: { display_address: ['Lira Town Centre', 'Lira, Uganda' ] },
     display_phone: '+256 772 555 120',
     deliveryTime: '25–35 min',
@@ -521,8 +523,8 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Odii', description: 'Groundnut and sesame paste side', price: 4000, image: odii, tags: ['vegetarian', 'protein'] },
       { name: 'Boo & Kalo', description: 'Cowpea leaves with groundnut paste and millet bread', price: 9000, image: kalo, tags: ['vegetarian'] },
-      { name: 'Potokono', description: 'Pumpkin leaves cooked with groundnut paste', price: 7000, image: greens, tags: ['vegetarian'] },
-      { name: 'Smoked Fish in Malakwang', description: 'Smoked fish in sour hibiscus sauce', price: 14000, image: malakwang, tags: ['fish'] },
+      { name: 'Potokono', description: 'Pumpkin leaves cooked with groundnut paste', price: 7000, image: potokono, tags: ['vegetarian'] },
+      { name: 'Smoked Fish in Malakwang', description: 'Smoked fish in sour hibiscus sauce with atapa', price: 14000, image: malakwang, tags: ['fish'] },
     ],
   },
   {
@@ -541,13 +543,13 @@ export const DEMO_BUSINESSES = [
     display_phone: '+256 772 555 121',
     deliveryTime: '25–35 min',
     deliveryFee: 2500,
-    tags: ['West Nile', 'Cassava kalo'],
+    tags: ['West Nile', 'Kalo'],
     aiTags: ['lunch', 'dinner', 'traditional', 'fish', 'budget'],
     signature: 'Kalo & Osubi',
     menu: [
-      { name: 'Kalo & Osubi', description: 'Cassava kalo with bean leaves and groundnut paste', price: 9000, image: kalo, tags: ['vegetarian', 'traditional'] },
+      { name: 'Kalo & Osubi', description: 'Kalo with bean leaves and groundnut paste', price: 9000, image: kalo, tags: ['vegetarian', 'traditional'] },
       { name: 'Kalo & Smoked Fish', description: 'Cassava kalo with smoked fish in greens', price: 13000, image: malakwang, tags: ['fish', 'traditional'] },
-      { name: 'Fried Fish & Chips', description: 'Fried fish fillet with chips, salad and avocado', price: 14000, image: ugandanMeal, tags: ['fish', 'filling'] },
+      { name: 'Fried Fish & Chips', description: 'Fish fillet with chips, salad and avocado', price: 14000, image: ugandanMeal, tags: ['fish', 'filling'] },
     ],
   },
   {
@@ -573,7 +575,7 @@ export const DEMO_BUSINESSES = [
       { name: 'Atapa & Edodo', description: 'Stiff sorghum bread with amaranth greens and groundnut paste', price: 12000, image: atapa, tags: ['traditional', 'vegetarian'] },
       { name: 'Angodich', description: 'Sorghum bread made with cow ghee, served with greens and groundnut sauce', price: 10000, image: kalo, tags: ['vegetarian'] },
       { name: 'Emuna', description: 'Roasted pounded groundnuts with cow ghee', price: 8000, image: odii, tags: ['snack', 'vegetarian', 'protein'] },
-      { name: 'Roasted Beef', description: 'Charcoal roasted beef with salt', price: 16000, image: muchomo, tags: ['beef', 'grill'] },
+      { name: 'Roasted Beef', description: 'Charcoal roasted beef with gonja and kachumbari', price: 16000, image: muchomo, tags: ['beef', 'grill'] },
     ],
   },
 
@@ -701,7 +703,7 @@ export const DEMO_BUSINESSES = [
     signature: 'Kalo & Greens',
     menu: [
       { name: 'Kalo & Greens', description: 'Millet bread with greens and groundnut sauce', price: 9000, image: kalo, tags: ['vegetarian', 'traditional'] },
-      { name: 'Fried Fish & Chips', description: 'Fried fish fillet with chips, salad and avocado', price: 14000, image: ugandanMeal, tags: ['fish', 'filling'] },
+      { name: 'Fried Fish & Chips', description: 'Fish fillet with chips, salad and avocado', price: 14000, image: ugandanMeal, tags: ['fish', 'filling'] },
       { name: 'Eshabwe', description: 'Whipped ghee sauce with rock salt', price: 5000, image: eshabweDip, tags: ['vegetarian'] },
       { name: 'Obushera', description: 'Refreshing sorghum drink', price: 3000, image: obushera, tags: ['drink'] },
     ],

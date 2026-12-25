@@ -44,4 +44,4 @@ All dish photos in `assets/food/` are real photos from Wikimedia Commons and are
 | `assets/food/smoked-fish-atapa.jpg` | [Gnut paste with smoked fish.jpg](https://commons.wikimedia.org/wiki/File:Gnut_paste_with_smoked_fish.jpg) | Ph scale 56 | CC BY-SA 4.0 |
 | `assets/food/ugandan-meal.jpg` | [Ugandan food 9.jpg](https://commons.wikimedia.org/wiki/File:Ugandan_food_9.jpg) | Kateregga1 | CC BY-SA 4.0 |
 
-The cropped photos `kalo.jpg`, `greens.jpg` and `potokono.jpg` are derived from the listed source photos and follow the same license.
+The cropped photos `kalo.jpg`, `greens.jpg`, `potokono.jpg`, `muchomo.jpg` and `fish-chips.jpg` are derived from the listed source photos and follow the same license.

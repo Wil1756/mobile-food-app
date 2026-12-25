@@ -8,6 +8,7 @@ All dish photos in `assets/food/` are real photos from Wikimedia Commons and are
 | `assets/food/atapa.jpg` | [Sombe sauce served with kalo and avocado.jpg](https://commons.wikimedia.org/wiki/File:Sombe_sauce_served_with_kalo_and_avocado.jpg) | BalukuBrian | CC BY-SA 4.0 |
 | `assets/food/beans.jpg` | [Beans sauce.jpg](https://commons.wikimedia.org/wiki/File:Beans_sauce.jpg) | Ssemmanda will | CC BY-SA 4.0 |
 | `assets/food/cassava-beans.jpg` | [Cassava with beans.jpg](https://commons.wikimedia.org/wiki/File:Cassava_with_beans.jpg) | Rogerirakoze | CC BY-SA 4.0 |
+| `assets/food/cowpea-leaves.jpg` | [Also dodo.jpg](https://commons.wikimedia.org/wiki/File:Also_dodo.jpg) | Erina Mukuta | CC BY-SA 3.0 |
 | `assets/food/chai.jpg` | [Masala Tea 2.jpg](https://commons.wikimedia.org/wiki/File:Masala_Tea_2.jpg) | Gaurav Dhwaj Khadka | CC BY-SA 4.0 |
 | `assets/food/chapati.jpg` | [Chapati kenya.jpg](https://commons.wikimedia.org/wiki/File:Chapati_kenya.jpg) | safaritravelplus | CC0 |
 | `assets/food/chips.jpg` | [French fries and ketchup.jpg](https://commons.wikimedia.org/wiki/File:French_fries_and_ketchup.jpg) | E4024 | CC BY-SA 4.0 |
@@ -20,6 +21,11 @@ All dish photos in `assets/food/` are real photos from Wikimedia Commons and are
 | `assets/food/hero.jpg` | [Food served at a party in Uganda.jpg](https://commons.wikimedia.org/wiki/File:Food_served_at_a_party_in_Uganda.jpg) | B722N | CC BY-SA 4.0 |
 | `assets/food/kachumbari.jpg` | [East African Garnish Kachumbari.jpg](https://commons.wikimedia.org/wiki/File:East_African_Garnish_Kachumbari.jpg) | safaritravelplus | CC0 |
 | `assets/food/kalo.jpg` | [Kalo (African Millet Bread) 2.jpg](https://commons.wikimedia.org/wiki/File:Kalo_(African_Millet_Bread)_2.jpg) | Ssemmanda will | CC BY-SA 4.0 |
+| `assets/food/kalo-basket.jpg` | [Kinyankore karo in the basket 1.jpg](https://commons.wikimedia.org/wiki/File:Kinyankore_karo_in_the_basket_1.jpg) | Adellah owobusingye | CC BY 4.0 |
+| `assets/food/kalo-cabbage.jpg` | [Ugali and cabbage.jpg](https://commons.wikimedia.org/wiki/File:Ugali_and_cabbage.jpg) | Mark Skipper | CC BY 2.0 |
+| `assets/food/kalo-greens.jpg` | [Kinyankore karo food.jpg](https://commons.wikimedia.org/wiki/File:Kinyankore_karo_food.jpg) | Adellah owobusingye | CC BY 4.0 |
+| `assets/food/kalo-pan.jpg` | [Kalo ready for eating.jpg](https://commons.wikimedia.org/wiki/File:Kalo_ready_for_eating.jpg) | Ssemmanda will | CC BY-SA 4.0 |
+| `assets/food/kalo-sombe.jpg` | [Sombe sauce served with kalo and avocado.jpg](https://commons.wikimedia.org/wiki/File:Sombe_sauce_served_with_kalo_and_avocado.jpg) | BalukuBrian | CC BY-SA 4.0 |
 | `assets/food/katogo.jpg` | [Cooked Matooke.jpg](https://commons.wikimedia.org/wiki/File:Cooked_Matooke.jpg) | Zahara5555 | CC BY-SA 4.0 |
 | `assets/food/kikomando.jpg` | [Ekikomando 03.jpg](https://commons.wikimedia.org/wiki/File:Ekikomando_03.jpg) | Denis kasozi | CC BY 4.0 |
 | `assets/food/kikomando-special.jpg` | [Kikomando.JPG](https://commons.wikimedia.org/wiki/File:Kikomando.JPG) | Nalutaaya margret | CC BY-SA 4.0 |

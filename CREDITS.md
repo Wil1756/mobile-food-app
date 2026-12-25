@@ -1,20 +1,20 @@
 # Photo credits
 
-Most dish photos in `assets/food/` were made for the Njala app. The photos below come from Wikimedia Commons and are used under their listed licenses.
+All dish photos in `assets/food/` are real photos from Wikimedia Commons and are used under their listed licenses.
 
 | App file | Source | Author | License |
 | --- | --- | --- | --- |
 | `assets/food/african-tea.jpg` | [African tea 02.jpg](https://commons.wikimedia.org/wiki/File:African_tea_02.jpg) | Zahara5555 | CC BY-SA 4.0 |
-| `assets/food/atapa.jpg` | [Ugali na Sukumawiki.JPG](https://commons.wikimedia.org/wiki/File:Ugali_na_Sukumawiki.JPG) | Bukulu Steven | CC BY-SA 4.0 |
+| `assets/food/atapa.jpg` | [Sombe sauce served with kalo and avocado.jpg](https://commons.wikimedia.org/wiki/File:Sombe_sauce_served_with_kalo_and_avocado.jpg) | BalukuBrian | CC BY-SA 4.0 |
 | `assets/food/beans.jpg` | [Beans sauce.jpg](https://commons.wikimedia.org/wiki/File:Beans_sauce.jpg) | Ssemmanda will | CC BY-SA 4.0 |
-| `assets/food/bufukye.jpg` | [Africa ugali and beans.jpg](https://commons.wikimedia.org/wiki/File:Africa_ugali_and_beans.jpg) | Moseslukyamuzi | CC BY-SA 4.0 |
+| `assets/food/cassava-beans.jpg` | [Cassava with beans.jpg](https://commons.wikimedia.org/wiki/File:Cassava_with_beans.jpg) | Rogerirakoze | CC BY-SA 4.0 |
 | `assets/food/chai.jpg` | [Masala Tea 2.jpg](https://commons.wikimedia.org/wiki/File:Masala_Tea_2.jpg) | Gaurav Dhwaj Khadka | CC BY-SA 4.0 |
 | `assets/food/chapati.jpg` | [Chapati kenya.jpg](https://commons.wikimedia.org/wiki/File:Chapati_kenya.jpg) | safaritravelplus | CC0 |
 | `assets/food/chips.jpg` | ["Aesthetic Potato Chips".jpg](https://commons.wikimedia.org/wiki/File:%22Aesthetic_Potato_Chips%22.jpg) | Thamizhpparithi Maari | CC BY-SA 4.0 |
 | `assets/food/eshabwe.jpg` | [Eshabwe(local Sauce).JPG](https://commons.wikimedia.org/wiki/File:Eshabwe(local_Sauce).JPG) | Ngumenawesamson | CC BY-SA 4.0 |
 | `assets/food/eshabwe-dip.jpg` | [Eshabwe.jpg](https://commons.wikimedia.org/wiki/File:Eshabwe.jpg) | Erinamukuta | CC BY-SA 4.0 |
 | `assets/food/fish.jpg` | [Garnished Grilled Tilapia.jpg](https://commons.wikimedia.org/wiki/File:Garnished_Grilled_Tilapia.jpg) | Flixtey | CC BY-SA 4.0 |
-| `assets/food/fish-fillet-chips.jpg` | [Fish and chips.jpg](https://commons.wikimedia.org/wiki/File:Fish_and_chips.jpg) | Andrew Dunn | CC BY-SA 2.0 |
+| `assets/food/fish-chips.jpg` | [A customer happy with ready Fried Fish, chips, matooke kacumbali.jpg](https://commons.wikimedia.org/wiki/File:A_customer_happy_with_ready_Fried_Fish,_chips,_matooke_kacumbali.jpg) | Ssemmanda will | CC BY-SA 4.0 |
 | `assets/food/gonja.jpg` | [Roasted plantains.jpg](https://commons.wikimedia.org/wiki/File:Roasted_plantains.jpg) | daSupremo | CC BY-SA 4.0 |
 | `assets/food/greens.jpg` | [Ugali na Sukumawiki.JPG](https://commons.wikimedia.org/wiki/File:Ugali_na_Sukumawiki.JPG) | Bukulu Steven | CC BY-SA 4.0 |
 | `assets/food/hero.jpg` | [Food served at a party in Uganda.jpg](https://commons.wikimedia.org/wiki/File:Food_served_at_a_party_in_Uganda.jpg) | B722N | CC BY-SA 4.0 |

@@ -5,14 +5,14 @@
 const africanTea = require('../../assets/food/african-tea.jpg');
 const atapa = require('../../assets/food/atapa.jpg');
 const beans = require('../../assets/food/beans.jpg');
-const bufukye = require('../../assets/food/bufukye.jpg');
+const cassavaBeans = require('../../assets/food/cassava-beans.jpg');
 const chai = require('../../assets/food/chai.jpg');
 const chapati = require('../../assets/food/chapati.jpg');
 const chips = require('../../assets/food/chips.jpg');
 const eshabwe = require('../../assets/food/eshabwe.jpg');
 const eshabweDip = require('../../assets/food/eshabwe-dip.jpg');
 const fish = require('../../assets/food/fish.jpg');
-const fishFilletChips = require('../../assets/food/fish-fillet-chips.jpg');
+const fishChips = require('../../assets/food/fish-chips.jpg');
 const gonja = require('../../assets/food/gonja.jpg');
 const greens = require('../../assets/food/greens.jpg');
 const kachumbari = require('../../assets/food/kachumbari.jpg');
@@ -223,7 +223,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Buganda',
     categories: [{ title: 'Fish' }, { title: 'Muchomo' }, { title: 'Grill' }],
     image: fish,
-    photos: [fish, fishFilletChips, nilePerch, chips],
+    photos: [fish, fishChips, nilePerch, chips],
     location: { display_address: ['Kitoro, Entebbe', 'Wakiso, Uganda'] },
     display_phone: '+256 772 555 109',
     deliveryTime: '40–55 min',
@@ -233,7 +233,7 @@ export const DEMO_BUSINESSES = [
     signature: 'Whole Grilled Tilapia',
     menu: [
       { name: 'Whole Grilled Tilapia', description: 'Whole tilapia with onion and tomato salad', price: 25000, image: fish, tags: ['fish', 'treat'] },
-      { name: 'Fish Fillet & Chips', description: 'Battered fish fillet with chips', price: 18000, image: fishFilletChips, tags: ['fish'] },
+      { name: 'Fish & Chips', description: 'Fried fish with chips and kachumbari', price: 18000, image: fishChips, tags: ['fish'] },
       { name: 'Nile Perch', description: 'Grilled Nile perch with chips and salad', price: 30000, image: nilePerch, tags: ['fish', 'treat'] },
       { name: 'Chips', description: 'Hand-cut potato chips', price: 5000, image: chips, tags: ['vegetarian'] },
     ],
@@ -354,7 +354,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Bugisu',
     categories: [{ title: 'Atapa' }, { title: 'Traditional' }, { title: 'Bugisu' }],
     image: atapa,
-    photos: [atapa, bufukye, eshabweDip, matookeGroundnut],
+    photos: [atapa, cassavaBeans, eshabweDip, matookeGroundnut],
     location: { display_address: ['Republic Street, Mbale', 'Mbale, Uganda' ] },
     display_phone: '+256 772 555 114',
     deliveryTime: '25–35 min',
@@ -365,7 +365,7 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Eboo & Atapa', description: 'Cowpea leaves in groundnut sauce with millet atapa', price: 9000, image: atapa, tags: ['vegetarian', 'traditional'] },
       { name: 'Matooke & Groundnut', description: 'Steamed matooke with groundnut sauce, greens and avocado', price: 12000, image: matookeGroundnut, tags: ['vegetarian', 'filling'] },
-      { name: 'Bufukye', description: 'Mashed sweet potato, cassava and beans', price: 8000, image: bufukye, tags: ['vegetarian', 'filling'] },
+      { name: 'Cassava & Beans', description: 'Boiled cassava with beans', price: 8000, image: cassavaBeans, tags: ['vegetarian', 'filling'] },
       { name: 'Eshabwe Dip', description: 'Whipped ghee sauce with rock salt', price: 5000, image: eshabweDip, tags: ['vegetarian'] },
     ],
   },
@@ -614,7 +614,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Tooro',
     categories: [{ title: 'Matooke' }, { title: 'Local Food' }, { title: 'Traditional' }],
     image: matooke,
-    photos: [matooke, matookeGroundnut, bufukye, kalo],
+    photos: [matooke, matookeGroundnut, cassavaBeans, kalo],
     location: { display_address: ['Boma Road, Fort Portal', 'Fort Portal, Uganda' ] },
     display_phone: '+256 772 555 124',
     deliveryTime: '25–35 min',
@@ -625,7 +625,7 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Matooke & Greens', description: 'Steamed matooke with greens and groundnut sauce', price: 10000, image: matooke, tags: ['vegetarian', 'traditional'] },
       { name: 'Matooke & Groundnut', description: 'Steamed matooke with groundnut sauce, greens and avocado', price: 12000, image: matookeGroundnut, tags: ['vegetarian', 'filling'] },
-      { name: 'Bufukye & Beans', description: 'Mashed sweet potato, cassava and beans in ghee', price: 9000, image: bufukye, tags: ['vegetarian', 'filling'] },
+      { name: 'Cassava & Beans', description: 'Boiled cassava with beans', price: 9000, image: cassavaBeans, tags: ['vegetarian', 'filling'] },
       { name: 'Kalo', description: 'Millet bread with greens and groundnut sauce', price: 4000, image: kalo, tags: ['vegetarian'] },
     ],
   },
@@ -640,7 +640,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Rwenzori',
     categories: [{ title: 'Muchomo' }, { title: 'Fish' }, { title: 'Grill' }],
     image: fish,
-    photos: [fish, muchomo, bufukye],
+    photos: [fish, muchomo, cassavaBeans],
     location: { display_address: ['Rwenzori Road, Kasese', 'Kasese, Uganda' ] },
     display_phone: '+256 772 555 125',
     deliveryTime: '25–35 min',
@@ -651,7 +651,7 @@ export const DEMO_BUSINESSES = [
     menu: [
       { name: 'Grilled Tilapia', description: 'Whole tilapia with onion and tomato salad', price: 22000, image: fish, tags: ['fish', 'treat'] },
       { name: 'Beef Muchomo', description: 'Roasted beef with chapati and kachumbari', price: 14000, image: muchomo, tags: ['beef', 'grill'] },
-      { name: 'Bufukye & Beans', description: 'Mashed cassava, sweet potato and beans in ghee', price: 9000, image: bufukye, tags: ['vegetarian', 'filling'] },
+      { name: 'Cassava & Beans', description: 'Boiled cassava with beans', price: 9000, image: cassavaBeans, tags: ['vegetarian', 'filling'] },
     ],
   },
   {
@@ -665,7 +665,7 @@ export const DEMO_BUSINESSES = [
     subregion: 'Bunyoro',
     categories: [{ title: 'Matooke' }, { title: 'Local Food' }, { title: 'Traditional' }],
     image: matooke,
-    photos: [matooke, bufukye, greens],
+    photos: [matooke, cassavaBeans, greens],
     location: { display_address: ['Main Street, Hoima', 'Hoima, Uganda' ] },
     display_phone: '+256 772 555 126',
     deliveryTime: '25–35 min',
@@ -675,7 +675,7 @@ export const DEMO_BUSINESSES = [
     signature: 'Matooke & Greens',
     menu: [
       { name: 'Matooke & Greens', description: 'Steamed matooke with greens and groundnut sauce', price: 12000, image: matooke, tags: ['vegetarian', 'traditional'] },
-      { name: 'Bufukye', description: 'Mashed sweet potato, cassava and beans in ghee', price: 11000, image: bufukye, tags: ['vegetarian', 'filling'] },
+      { name: 'Cassava & Beans', description: 'Boiled cassava with beans', price: 11000, image: cassavaBeans, tags: ['vegetarian', 'filling'] },
       { name: 'Greens', description: 'Steamed leafy greens', price: 5000, image: greens, tags: ['vegetarian'] },
     ],
   },
